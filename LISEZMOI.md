@@ -1,10 +1,19 @@
 # 🧶 Tricot : mon application de tricot pour iPad
 
-**Version actuelle : 3.0.0** (format des données : 2)
+**Version actuelle : 3.1.0** (format des données : 2)
 
 ---
 
 ## Historique des versions
+
+### 3.1.0 : finition visuelle « Atelier »
+- Nouvelle icône : pelote caramel et aiguilles, dans un style doux et minimaliste.
+- Interface raffinée : cartes, boutons, navigation, typographie, espacements et mode sombre plus harmonieux.
+- Meilleure présentation des catégories et des couvertures de patrons, notamment sur petit écran.
+- Aucune modification du format des données (toujours 2), des projets, des compteurs ou des patrons.
+- Visuel de l'icône généré avec Microsoft Copilot.
+
+
 
 ### 3.0.0 (V3) : tes trois patrons, tes tutos, ton journal
 - Trois vrais patrons préparés dans la bibliothèque : **Bonnet Bold**, **Bonnet Bourbon**, **Pull HONORÉE** (avec photos/pages originales). Si Bonnet Bold existe déjà, on lui ajoute les photos manquantes sans toucher à ton projet ni le dupliquer.
@@ -56,7 +65,7 @@ L'app doit être mise en ligne pour que Safari puisse l'installer. On utilise **
 > 🔒 Seul le **code** de l'app est en ligne. Tes patrons, projets et photos restent **uniquement sur ton iPad**.
 
 ### Étape 1 : décompresser le zip
-Dans l'app **Fichiers**, touche le fichier `tricot-v3.0.0.zip`. Un dossier `tricot` apparaît avec tous les fichiers dedans.
+Dans l'app **Fichiers**, touche le fichier `tricot-v3.1.0.zip`. Un dossier `tricot` apparaît avec tous les fichiers dedans.
 
 ### Étape 2 : créer un compte GitHub
 1. Dans Safari, va sur **github.com** et touche **Sign up**.
@@ -184,7 +193,7 @@ Le format est décrit dans `FORMAT-JSON.md`.
 
 ## Tests V3 à faire sur iPad
 1. **Sauvegarde d’abord** : Réglages > Sauvegarder vers Fichiers. Puis remplace tous les fichiers du dépôt GitHub (y compris les huit fichiers JPG des patrons, indispensables aux photos) et attends le bandeau de mise à jour.
-2. Réglages : version **3.0.0**. `tests.html` doit rester vert.
+2. Réglages : version **3.1.0**. `tests.html` doit rester vert.
 3. Dans Patrons : catégories **Bonnet** (Bold et Bourbon) et **Pull** (HONORÉE). Si Bold était déjà présent, il ne doit pas y avoir de doublon.
 4. Ouvre chaque patron : photo de couverture, pages originales (onglet Photos), tailles, étapes et matériel.
 5. Bourbon : choisir **Adulte S/M**, voir les chiffres correspondants et la grille originale depuis le mode tricot.
@@ -195,3 +204,11 @@ Le format est décrit dans `FORMAT-JSON.md`.
 10. Terminer un projet test, puis ouvrir Journal et ajouter une photo et des commentaires.
 11. Outils : 20 rangs pour 10 cm et 15 cm donnent environ 30 rangs.
 12. Sauvegarder et restaurer : vérifier les patrons, les photos, le stock et les projets.
+
+
+## Tester la V3.1
+1. Sauvegarde tes données avant de remplacer les fichiers sur GitHub.
+2. Vérifie **Réglages > Informations : 3.1.0** et les tests automatiques.
+3. Parcours les cartes Patrons, Laine, Tutos et les catégories en mode clair puis sombre.
+4. Reprends un projet, fais +1 rang, consulte Besoin d'aide et ferme/réouvre l'app : le suivi doit rester identique.
+5. Pour voir la **nouvelle icône sur l'écran d'accueil**, iPadOS peut garder l'ancienne en cache. Si nécessaire, après sauvegarde, retire seulement l'icône d'accueil puis ajoute-la de nouveau depuis Safari. Attention : une réinstallation peut isoler ou supprimer les données locales ; restaure ta sauvegarde si besoin.

@@ -1,3 +1,14 @@
+## Correction V3.2.1 : stock Coopay et pointes
+
+- Lot Coopay Kaki : quatre fiches visuelles de 3 pelotes (12 au total), avec photo recadrée de la capture fournie. Les noms de nuances sont descriptifs et non des références officielles.
+- Pointes interchangeables : 2,5 / 3 / 3,5 / 5 / 5,5 / 7 / 8 mm, une paire par taille (interprétation de la dictée).
+- Les câbles 50 et 80 cm restent en stock.
+- L’ancienne fiche automatique de 12 pelotes est retirée uniquement si elle n’a pas été modifiée ; si elle a été personnalisée, elle est conservée et il faut vérifier les doublons.
+- Ne pas restaurer une ancienne sauvegarde après la mise à jour, car la restauration remplace le stock actuel. Créer une nouvelle sauvegarde après contrôle.
+- La version des données reste 2.
+
+---
+
 ## V3.2 : Mon rang expliqué
 
 - Nouveau panneau dans le mode tricot des étapes à motif. Bourbon : lecture simplifiée du groupe de 12 mailles, progression sur 28/36/44 rangs selon la taille, répétition sur 9/10/11 groupes. **Vérifier les croisements avec la grille originale** avant de tricoter.
@@ -16,7 +27,7 @@
 
 # 🧶 Tricot : mon application de tricot pour iPad
 
-**Version actuelle : 3.2.0** (format des données : 2)
+**Version actuelle : 3.2.1** (format des données : 2)
 
 ---
 

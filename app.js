@@ -39,6 +39,7 @@ async function demarrer() {
   catch (e) { $('#app').innerHTML = `<div class="carte bloc-erreur"><b>Impossible d’ouvrir les données.</b><br>${esc(e.message)}</div>`; return; }
   await V3.chargerBibliotheque();
     await STOCK32.initialiser();
+    await STOCK33.initialiser();
   await chargerDonnees();
   appliquerReglages();
   window.addEventListener('hashchange', () => { window.scrollTo(0, 0); rendre(); });

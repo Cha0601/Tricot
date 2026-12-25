@@ -1,0 +1,1088 @@
+[
+  {
+    "format": "tricot-patron",
+    "versionFormat": 1,
+    "titre": "Bonnet Bold",
+    "marque": "Lang Yarns",
+    "reference": "",
+    "niveau": "",
+    "type": "Bonnet",
+    "tags": [
+      "bonnet",
+      "côtes 1/1",
+      "jersey endroit",
+      "tricot circulaire",
+      "magic loop",
+      "rabat"
+    ],
+    "tailles": [
+      "Taille unique"
+    ],
+    "valeurs": {},
+    "materiel": {
+      "fils": [
+        {
+          "qualite": "Bold",
+          "marque": "Lang Yarns",
+          "composition": "80 % laine vierge, 20 % acrylique",
+          "coloris": "0006",
+          "epaisseur": "",
+          "metrageParPelote": 90,
+          "poidsPelote": 100,
+          "pelotes": [
+            1
+          ],
+          "quantite": "100 g"
+        }
+      ],
+      "aiguilles": [
+        "aiguilles circulaires 8 mm (ou toute autre taille d’aiguilles permettant d’obtenir l’échantillon ci-dessous) pour le jersey",
+        "aiguilles circulaires 7 mm (ou toute autre taille d’aiguilles permettant d’obtenir l’échantillon ci-dessous) pour les côtes 1/1",
+        "câble 50 cm (c’est-à-dire vous permettant d’obtenir une circonférence totale avec les aiguilles de 50 cm)",
+        "câble de 80 cm ou plus, ou bien aiguilles doubles pointes 8 mm pour la pointe du bonnet"
+      ],
+      "accessoires": [
+        "aiguille à laine",
+        "ciseaux",
+        "4 anneaux marqueurs"
+      ]
+    },
+    "echantillons": [
+      {
+        "point": "Jersey",
+        "mailles": 12,
+        "rangs": 17,
+        "cm": 10,
+        "aiguilles": "n°8",
+        "principal": true,
+        "notes": "12 m x 17 r = 10x10 cm en jersey après blocage"
+      }
+    ],
+    "mesures": [
+      {
+        "nom": "Circonférence",
+        "valeurs": [
+          56
+        ],
+        "unite": "cm"
+      },
+      {
+        "nom": "Hauteur avec bordure rabattue",
+        "valeurs": [
+          21.5
+        ],
+        "unite": "cm",
+        "notes": "environ"
+      },
+      {
+        "nom": "Hauteur totale",
+        "valeurs": [
+          31.5
+        ],
+        "unite": "cm"
+      }
+    ],
+    "abreviations": {
+      "aig": "aiguille(s)",
+      "end": "endroit",
+      "ens": "ensemble",
+      "env": "envers",
+      "ggt": "glisser, glisser, tricoter",
+      "m": "maille",
+      "r": "rang",
+      "t": "tour"
+    },
+    "points": [
+      {
+        "id": "jersey",
+        "nom": "Jersey",
+        "explication": "jersey"
+      },
+      {
+        "id": "jersey-end",
+        "nom": "Jersey endroit",
+        "explication": "jersey endroit"
+      },
+      {
+        "id": "cotes-1-1",
+        "nom": "Côtes 1/1",
+        "explication": "1 m end/1 m env"
+      },
+      {
+        "id": "long-tail",
+        "nom": "Montage continental ou long tail cast on",
+        "explication": "montage continental ou long tail cast on",
+        "video": "https://www.youtube.com/watch?v=TVPqgHKpKJI"
+      },
+      {
+        "id": "dim-2-ens",
+        "nom": "Diminutions 2 m ens",
+        "explication": "diminutions 2 m ens",
+        "video": "https://www.youtube.com/watch?v=Spf3gKqpQi8"
+      },
+      {
+        "id": "dim-ggt",
+        "nom": "Diminutions ggt",
+        "explication": "glisser, glisser, tricoter",
+        "video": "https://www.youtube.com/watch?v=VTfL_AfC9YI"
+      },
+      {
+        "id": "magic-loop",
+        "nom": "Magic loop",
+        "explication": "magic loop (optionnel)",
+        "video": "https://www.youtube.com/watch?v=qYetKSGz1Sg"
+      }
+    ],
+    "diagrammes": [],
+    "pieces": [
+      {
+        "id": "bonnet",
+        "nom": "Bonnet",
+        "etapes": [
+          {
+            "id": "bonnet-1",
+            "titre": "Instructions générales",
+            "pages": [
+              2
+            ],
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Le bonnet se tricote en rond, en commençant par une section de côtes 1/1, suivie d’une autre en jersey endroit, avant de procéder aux diminutions pour la pointe du bonnet.",
+                "points": [
+                  "cotes-1-1",
+                  "jersey-end"
+                ]
+              },
+              {
+                "type": "texte",
+                "texte": "Note : les instructions ci-dessous sont données pour un bonnet avec un rabat d’environ 10 cm. Si vous ne souhaitez pas faire de rabat, tricoter la longueur de côtes désirée avant de passer à la partie en jersey.",
+                "points": [
+                  "cotes-1-1",
+                  "jersey-end"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "bonnet-2",
+            "titre": "Côtes et corps du bonnet",
+            "pages": [
+              2
+            ],
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Avec la méthode du long tail cast on et avec les aiguilles 7 mm et le câble 50 cm, monter 54 m.",
+                "points": [
+                  "long-tail"
+                ]
+              },
+              {
+                "type": "texte",
+                "texte": "Joindre le travail en rond en prenant soin de ne pas vriller les mailles, et placer le marqueur de début de tour."
+              },
+              {
+                "type": "objectif",
+                "texte": "Travailler en côtes 1/1 pendant 12 cm environ.",
+                "valeur": 12,
+                "unite": "cm",
+                "reference": "etape",
+                "points": [
+                  "cotes-1-1"
+                ]
+              },
+              {
+                "type": "objectif",
+                "texte": "Changer pour les aiguilles 8 mm et travailler 11 cm environ en jersey endroit – on devrait avoir actuellement 23 cm de hauteur totale.",
+                "valeur": 23,
+                "unite": "cm",
+                "reference": "piece",
+                "points": [
+                  "jersey-end"
+                ]
+              },
+              {
+                "type": "texte",
+                "texte": "Au tour suivant, tricoter 14 m et placer 1 marqueur, tricoter 13 m et placer un autre marqueur, tricoter 14 m et placer un autre marqueur (le marqueur de début de rang devrait se situer après 13 m).",
+                "rangs": 1,
+                "points": [
+                  "jersey-end"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "bonnet-3",
+            "titre": "Diminutions",
+            "pages": [
+              2
+            ],
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Changer pour le câble de 80 cm et procéder en magic loop, ou bien avec des aig doubles pointes.",
+                "points": [
+                  "magic-loop"
+                ]
+              },
+              {
+                "type": "sequence",
+                "texte": "Réaliser 5 fois au total les tours 1 et 2.",
+                "fois": 5,
+                "rangsParFois": 2,
+                "instructions": [
+                  {
+                    "type": "texte",
+                    "texte": "Tour 1 : *travailler en jersey end jusqu’à 2 m avant le marqueur, ggt, glisser le marqueur, 1 m end, 2 m ens*. Répéter de * à * jusqu’à la fin du tour = 8 diminutions.",
+                    "rangs": 1,
+                    "points": [
+                      "jersey-end",
+                      "dim-ggt",
+                      "dim-2-ens"
+                    ]
+                  },
+                  {
+                    "type": "texte",
+                    "texte": "Tour 2 : travailler tour le tour en m end.",
+                    "rangs": 1,
+                    "points": [
+                      "jersey-end"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "texte",
+                "texte": "Il ne devrait rester que 14 m sur les aiguilles."
+              },
+              {
+                "type": "texte",
+                "texte": "Au tour suivant, tricoter 2 m ens sur toutes les m = 7 m.",
+                "rangs": 1,
+                "points": [
+                  "dim-2-ens"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "bonnet-4",
+            "titre": "Finitions",
+            "pages": [
+              2
+            ],
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Couper le fil à 40 cm de longueur et le passer dans les m restantes."
+              },
+              {
+                "type": "texte",
+                "texte": "Serrer et sécuriser avec un nœud à l’intérieur du bonnet."
+              },
+              {
+                "type": "texte",
+                "texte": "Rentrez les fils à l’aide de votre aiguille à laine."
+              },
+              {
+                "type": "texte",
+                "texte": "Laver et bloquer le bonnet aux dimensions ci-dessus."
+              },
+              {
+                "type": "texte",
+                "texte": "C’est fini, bravo à vous !"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": "Le bonnet se tricote en rond. Les instructions sont données pour un bonnet avec un rabat d’environ 10 cm. Les techniques utilisées sont le jersey, les côtes 1/1, le montage continental ou long tail cast on, les diminutions 2 m ens, les diminutions ggt et le magic loop (optionnel).",
+    "aVerifier": [
+      "Le patron indique « Tour 2 : travailler tour le tour en m end. ». Cette formulation a été conservée fidèlement.",
+      "Le patron indique 54 m au montage, 8 diminutions par tour de diminutions et 14 m restantes après 5 répétitions. Ces chiffres ont été conservés sans correction."
+    ],
+    "id": "bibliotheque-bold",
+    "sourceCle": "bold",
+    "sourceStatut": "verifie",
+    "pagesFichiers": [
+      "bold-1.jpg",
+      "bold-2.jpg"
+    ],
+    "couvertureFichier": "bold-1.jpg"
+  },
+  {
+    "format": "tricot-patron",
+    "versionFormat": 1,
+    "id": "bibliotheque-bourbon",
+    "sourceCle": "bourbon",
+    "sourceStatut": "verifie",
+    "titre": "Bonnet Bourbon",
+    "marque": "Tricot Design MCL",
+    "reference": "Marie-Christine Lévesque, 2023",
+    "niveau": "Intermédiaire",
+    "type": "Bonnet",
+    "tags": [
+      "torsades",
+      "côtes 1/1",
+      "tricot en rond",
+      "rebord double"
+    ],
+    "tailles": [
+      "Enfant",
+      "Adulte S/M",
+      "Adulte L"
+    ],
+    "valeurs": {},
+    "pagesFichiers": [
+      "bourbon-1.jpg",
+      "bourbon-2.jpg",
+      "bourbon-3.jpg"
+    ],
+    "couvertureFichier": "bourbon-1.jpg",
+    "materiel": {
+      "fils": [
+        {
+          "qualite": "Mérinos DK",
+          "composition": "mérinos",
+          "coloris": "Chocolat",
+          "epaisseur": "DK",
+          "metrageParPelote": 148,
+          "poidsPelote": 50,
+          "pelotes": [
+            2,
+            2,
+            3
+          ]
+        }
+      ],
+      "aiguilles": [
+        "Aiguilles circulaires 3,5 mm",
+        "Aiguilles circulaires 4 mm"
+      ],
+      "accessoires": [
+        "Aiguille à torsades",
+        "Aiguille à laine",
+        "Anneaux marqueurs"
+      ]
+    },
+    "echantillons": [
+      {
+        "point": "Point de torsades",
+        "mailles": 26,
+        "rangs": 32,
+        "cm": 10,
+        "aiguilles": "4 mm",
+        "principal": true
+      }
+    ],
+    "mesures": [
+      {
+        "nom": "Circonférence après blocage",
+        "valeurs": [
+          42,
+          46,
+          50
+        ],
+        "unite": "cm"
+      },
+      {
+        "nom": "Hauteur après blocage",
+        "valeurs": [
+          19,
+          23,
+          25
+        ],
+        "unite": "cm"
+      },
+      {
+        "nom": "Métrage indicatif",
+        "valeurs": [
+          195,
+          260,
+          315
+        ],
+        "unite": "m"
+      }
+    ],
+    "points": [
+      {
+        "id": "cotes11",
+        "nom": "Côtes 1/1",
+        "explication": "Alterner 1 maille endroit et 1 maille envers."
+      },
+      {
+        "id": "torsade",
+        "nom": "Point de torsades",
+        "explication": "Suivre la grille de 8 rangs. Pour le croisement : glisser 2 mailles sur une aiguille à torsades devant le travail, tricoter 2 mailles endroit puis les 2 mailles de l’aiguille auxiliaire."
+      },
+      {
+        "id": "ggt",
+        "nom": "GGT",
+        "explication": "Glisser 2 mailles une à une comme pour les tricoter à l’endroit, les remettre sur l’aiguille gauche et les tricoter ensemble à l’endroit dans le brin arrière."
+      },
+      {
+        "id": "2ensend",
+        "nom": "2 mailles ensemble endroit",
+        "explication": "Tricoter deux mailles ensemble à l’endroit."
+      },
+      {
+        "id": "2ensenv",
+        "nom": "2 mailles ensemble envers",
+        "explication": "Tricoter deux mailles ensemble à l’envers."
+      },
+      {
+        "id": "2ensenvT",
+        "nom": "2 mailles ensemble envers torse",
+        "explication": "Tricoter deux mailles ensemble à l’envers dans le brin arrière."
+      }
+    ],
+    "diagrammes": [
+      {
+        "id": "torsade-grille",
+        "nom": "Grille de torsades : 8 rangs",
+        "mailles": 12,
+        "rangs": 8,
+        "legende": "Voir la page 2 pour les symboles et le sens de lecture.",
+        "sensLecture": "Grille originale sur la page 2."
+      }
+    ],
+    "pieces": [
+      {
+        "id": "bonnet",
+        "nom": "Bonnet",
+        "etapes": [
+          {
+            "id": "bord",
+            "titre": "Bord en côtes 1/1",
+            "pages": [
+              3
+            ],
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Avec les aiguilles 3,5 mm, monter {108|120|132} mailles (montage long tail recommandé). Placer un marqueur et joindre en rond."
+              },
+              {
+                "type": "objectif",
+                "texte": "Tricoter {13|15|15} cm en côtes 1/1 : répéter [1 end, 1 env] jusqu’à la fin.",
+                "valeur": [
+                  13,
+                  15,
+                  15
+                ],
+                "unite": "cm",
+                "reference": "etape",
+                "points": [
+                  "cotes11"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corps",
+            "titre": "Corps et torsades",
+            "pages": [
+              2,
+              3
+            ],
+            "diagramme": "torsade-grille",
+            "motif": {
+              "rangs": 8
+            },
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Avec les aiguilles 4 mm, tricoter un rang de mise en place : répéter [4 end, 2 env] jusqu’à la fin."
+              },
+              {
+                "type": "sequence",
+                "texte": "Tricoter les 8 rangs de la grille de torsades {3|4|5} fois au total. Répéter la grille {9|10|11} fois sur chaque rang.",
+                "fois": [
+                  3,
+                  4,
+                  5
+                ],
+                "rangsParFois": 8,
+                "instructions": [
+                  {
+                    "type": "texte",
+                    "texte": "Suivre les rangs 1 à 8 du diagramme de la page 2.",
+                    "diagramme": "torsade-grille",
+                    "points": [
+                      "torsade"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "texte",
+                "texte": "Tricoter encore les rangs 1 à 4 de la grille.",
+                "rangs": 4,
+                "diagramme": "torsade-grille",
+                "points": [
+                  "torsade"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diminutions",
+            "titre": "Diminutions du sommet",
+            "pages": [
+              3
+            ],
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Rang 1 : répéter [4 end, 2ensenv, 4 end, 2ensenvT].",
+                "rangs": 1,
+                "points": [
+                  "2ensenv",
+                  "2ensenvT"
+                ]
+              },
+              {
+                "type": "texte",
+                "texte": "Rang 2 : répéter [4 end, 1 env, 4 end, 1 env].",
+                "rangs": 1
+              },
+              {
+                "type": "texte",
+                "texte": "Rang 3 : répéter [4 end, 2ensend, 2 end, ggt].",
+                "rangs": 1,
+                "points": [
+                  "2ensend",
+                  "ggt"
+                ]
+              },
+              {
+                "type": "texte",
+                "texte": "Rang 4 : répéter [glisser 2 m. sur l’aiguille à torsades devant, 2 end, 2 end de l’aiguille auxiliaire, 4 end].",
+                "rangs": 1,
+                "points": [
+                  "torsade"
+                ]
+              },
+              {
+                "type": "texte",
+                "texte": "Rang 5 : répéter [4 end, 2ensend, ggt].",
+                "rangs": 1,
+                "points": [
+                  "2ensend",
+                  "ggt"
+                ]
+              },
+              {
+                "type": "texte",
+                "texte": "Rang 6 : tricoter toutes les mailles à l’endroit. Retirer le marqueur, tricoter 2 end et replacer le marqueur.",
+                "rangs": 1
+              },
+              {
+                "type": "texte",
+                "texte": "Rang 7 : répéter [1 end, 2ensend, ggt, 1 end].",
+                "rangs": 1,
+                "points": [
+                  "2ensend",
+                  "ggt"
+                ]
+              },
+              {
+                "type": "texte",
+                "texte": "Rang 8 : tout à l’endroit.",
+                "rangs": 1
+              },
+              {
+                "type": "texte",
+                "texte": "Rang 9 : répéter [2ensend, ggt].",
+                "rangs": 1,
+                "points": [
+                  "2ensend",
+                  "ggt"
+                ]
+              },
+              {
+                "type": "texte",
+                "texte": "Rang 10 : tout à l’endroit.",
+                "rangs": 1
+              },
+              {
+                "type": "texte",
+                "texte": "Rang 11 : répéter [2ensend]. Il reste {9|10|11} mailles.",
+                "rangs": 1,
+                "points": [
+                  "2ensend"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "finition",
+            "titre": "Fermer et rentrer les fils",
+            "pages": [
+              3
+            ],
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Couper le fil en laissant environ 30 cm. Passer le fil dans les mailles restantes, serrer et rentrer les fils à l’intérieur du bonnet."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": "Source : patron Bourbon, Marie-Christine Lévesque (2023). Grille originale conservée en photo, ne pas substituer une grille reconstruite non vérifiée.",
+    "aVerifier": []
+  },
+  {
+    "format": "tricot-patron",
+    "versionFormat": 1,
+    "id": "bibliotheque-honore",
+    "sourceCle": "honore",
+    "sourceStatut": "a-verifier",
+    "titre": "Pull HONORÉE",
+    "marque": "Phildar",
+    "reference": "Fiche 249 T24 353",
+    "niveau": "Intermédiaire",
+    "type": "Pull",
+    "tags": [
+      "raglan",
+      "ajouré",
+      "jersey envers",
+      "côtes 2/2",
+      "point fantaisie"
+    ],
+    "tailles": [
+      "34/36",
+      "38/40",
+      "42/44",
+      "46/48",
+      "50/52"
+    ],
+    "valeurs": {},
+    "pagesFichiers": [
+      "honore-1.jpg",
+      "honore-2.jpg",
+      "honore-3.jpg"
+    ],
+    "couvertureFichier": "honore-1.jpg",
+    "materiel": {
+      "fils": [
+        {
+          "qualite": "PHIL GIVRE",
+          "composition": "54 % alpaga, 46 % polyamide",
+          "coloris": "PRALINÉ",
+          "epaisseur": "",
+          "metrageParPelote": null,
+          "poidsPelote": null,
+          "pelotes": [
+            5,
+            6,
+            6,
+            7,
+            7
+          ]
+        }
+      ],
+      "aiguilles": [
+        "Aiguilles 5,5 mm",
+        "Aiguilles 6 mm"
+      ],
+      "accessoires": [
+        "1 aiguille à laine"
+      ]
+    },
+    "echantillons": [
+      {
+        "point": "Jersey envers",
+        "mailles": 15,
+        "rangs": null,
+        "cm": 10,
+        "aiguilles": "6 mm"
+      },
+      {
+        "point": "Point fantaisie (34 m.)",
+        "mailles": 34,
+        "rangs": 22,
+        "cm": 10,
+        "aiguilles": "6 mm",
+        "principal": true,
+        "notes": "Le panneau de 34 mailles mesure 20 cm de large. Les 22 rangs dans les différents points font 10 cm."
+      }
+    ],
+    "mesures": [],
+    "points": [
+      {
+        "id": "cotes22",
+        "nom": "Côtes 2/2",
+        "explication": "Alterner 2 mailles endroit et 2 mailles envers."
+      },
+      {
+        "id": "jerseyenv",
+        "nom": "Jersey envers",
+        "explication": "Sur l’endroit du travail, tricoter à l’envers ; sur l’envers, tricoter à l’endroit."
+      },
+      {
+        "id": "fantaisie",
+        "nom": "Point fantaisie ajouré",
+        "explication": "Suivre le diagramme original sur 34 mailles. Répéter les 14 rangs de l’encadré de couleur."
+      },
+      {
+        "id": "dim-simple",
+        "nom": "Diminution fantaisie simple",
+        "explication": "Suivre l’explication des diminutions simples à 3 mailles du bord sur la page 2."
+      },
+      {
+        "id": "dim-double",
+        "nom": "Diminution fantaisie double",
+        "explication": "Suivre l’explication des diminutions doubles à 3 mailles du bord sur la page 2."
+      }
+    ],
+    "diagrammes": [
+      {
+        "id": "fantaisie-grille",
+        "nom": "Diagramme ajouré : panneau de 34 mailles",
+        "mailles": 34,
+        "rangs": 14,
+        "legende": "Les symboles et le sens de lecture sont reproduits sur la photo originale (page 3).",
+        "sensLecture": "Lire le diagramme original de la page 3."
+      }
+    ],
+    "pieces": [
+      {
+        "id": "dos",
+        "nom": "Dos",
+        "etapes": [
+          {
+            "id": "dos-bord",
+            "titre": "Côtes et montage",
+            "pages": [
+              2
+            ],
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Avec les aiguilles 5,5 mm, monter {82|86|90|98|106} mailles. Tricoter en côtes 2/2 pendant 10 cm.",
+                "points": [
+                  "cotes22"
+                ]
+              },
+              {
+                "type": "texte",
+                "texte": "Faire un rang envers sur l’envers en répartissant {2|2|4|2|4} augmentations. On obtient {84|88|94|100|110} mailles."
+              }
+            ]
+          },
+          {
+            "id": "dos-corps",
+            "titre": "Corps et panneau ajouré",
+            "pages": [
+              2,
+              3
+            ],
+            "diagramme": "fantaisie-grille",
+            "motif": {
+              "rangs": 14
+            },
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Continuer en jersey envers avec les aiguilles 6 mm. Faire les diminutions latérales : tous les 12 rangs, 3 × 1 diminution simple de chaque côté.",
+                "points": [
+                  "jerseyenv",
+                  "dim-simple"
+                ]
+              },
+              {
+                "type": "objectif",
+                "texte": "À 33 cm de hauteur totale, former le raglan.",
+                "valeur": 33,
+                "unite": "cm",
+                "reference": "piece"
+              }
+            ]
+          },
+          {
+            "id": "dos-raglan",
+            "titre": "Raglan, séquences par taille",
+            "pages": [
+              2
+            ],
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Rabattre 1 × 2 mailles de chaque côté. Puis suivre intégralement la séquence de diminutions fantaisie de ta couleur sur la page 2. Les variantes de couleur ne sont pas encore toutes transcrites avec certitude.",
+                "points": [
+                  "dim-simple",
+                  "dim-double"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "dos-fin",
+            "titre": "Fin du dos",
+            "pages": [
+              2
+            ],
+            "instructions": [
+              {
+                "type": "objectif",
+                "texte": "À {55|56|57|58|59} cm de hauteur totale, rabattre les 24 mailles restantes.",
+                "valeur": [
+                  55,
+                  56,
+                  57,
+                  58,
+                  59
+                ],
+                "unite": "cm",
+                "reference": "piece"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "devant",
+        "nom": "Devant",
+        "etapes": [
+          {
+            "id": "dev-bord",
+            "titre": "Côtes et montage",
+            "pages": [
+              2
+            ],
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Avec les aiguilles 5,5 mm, monter {82|86|90|98|106} mailles. Tricoter 10 cm en côtes 2/2 puis faire 1 rang envers en répartissant {4|4|6|4|6} augmentations. On obtient {86|90|96|102|112} mailles.",
+                "points": [
+                  "cotes22"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "dev-corps",
+            "titre": "Jersey et panneau fantaisie",
+            "pages": [
+              2,
+              3
+            ],
+            "diagramme": "fantaisie-grille",
+            "motif": {
+              "rangs": 14
+            },
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Continuer en jersey envers et point fantaisie (diagramme). Sur le devant, répartir {26|28|31|34|39} mailles de jersey envers de chaque côté du panneau de 34 mailles.",
+                "points": [
+                  "jerseyenv",
+                  "fantaisie"
+                ],
+                "diagramme": "fantaisie-grille"
+              },
+              {
+                "type": "texte",
+                "texte": "Faire de chaque côté, à 1 maille des bords, tous les 12 rangs : 3 × 1 diminution simple. On obtient {80|84|90|96|106} mailles.",
+                "points": [
+                  "dim-simple"
+                ]
+              },
+              {
+                "type": "objectif",
+                "texte": "À 33 cm de hauteur totale, former le raglan.",
+                "valeur": 33,
+                "unite": "cm",
+                "reference": "piece"
+              }
+            ]
+          },
+          {
+            "id": "dev-raglan",
+            "titre": "Raglan et encolure simultanés",
+            "pages": [
+              2
+            ],
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Rabattre 1 × 2 mailles de chaque côté, puis suivre la séquence de diminutions fantaisie de ta couleur sur la page 2.",
+                "points": [
+                  "dim-simple",
+                  "dim-double"
+                ]
+              },
+              {
+                "type": "enMemeTemps",
+                "texte": "EN MÊME TEMPS que la dernière diminution fantaisie du raglan, former l’encolure.",
+                "instructions": [
+                  {
+                    "type": "texte",
+                    "texte": "Rabattre les 16 mailles centrales, puis rabattre 2 rangs plus haut, côté encolure : 1 × 8 mailles."
+                  }
+                ]
+              },
+              {
+                "type": "objectif",
+                "texte": "À {51|52|53|54|55} cm de hauteur totale, rabattre les 4 mailles restantes. Terminer le second côté de l’encolure.",
+                "valeur": [
+                  51,
+                  52,
+                  53,
+                  54,
+                  55
+                ],
+                "unite": "cm",
+                "reference": "piece"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "manche-d",
+        "nom": "Manche droite",
+        "etapes": [
+          {
+            "id": "md-bord",
+            "titre": "Côtes de manche",
+            "pages": [
+              2
+            ],
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Avec les aiguilles 5,5 mm, monter {38|42|42|46|50} mailles. Tricoter 10 cm en côtes 2/2 puis faire un rang envers en répartissant {16|18|18|18|16} augmentations. On obtient {54|58|60|64|66} mailles.",
+                "points": [
+                  "cotes22"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "md-corps",
+            "titre": "Augmentations de manche",
+            "pages": [
+              2
+            ],
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Continuer en jersey envers avec les aiguilles 6 mm. Suivre les augmentations par taille indiquées en couleur sur la page 2.",
+                "points": [
+                  "jerseyenv"
+                ]
+              },
+              {
+                "type": "objectif",
+                "texte": "À 44 cm de hauteur totale, former le raglan.",
+                "valeur": 44,
+                "unite": "cm",
+                "reference": "piece"
+              }
+            ]
+          },
+          {
+            "id": "md-raglan",
+            "titre": "Raglan de manche",
+            "pages": [
+              2,
+              3
+            ],
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Rabattre 1 × 2 mailles de chaque côté, puis suivre les diminutions fantaisie par taille sur la page 2 (suite en page 3).",
+                "points": [
+                  "dim-simple",
+                  "dim-double"
+                ]
+              },
+              {
+                "type": "enMemeTemps",
+                "texte": "Continuer le raglan et les diminutions d’encolure simultanément selon la page 3.",
+                "instructions": [
+                  {
+                    "type": "texte",
+                    "texte": "Vérifier les diminutions du côté droit et du côté encolure sur la photo originale."
+                  }
+                ]
+              },
+              {
+                "type": "objectif",
+                "texte": "À {66|67|68|69|70} cm de hauteur totale, rabattre les 5 mailles restantes.",
+                "valeur": [
+                  66,
+                  67,
+                  68,
+                  69,
+                  70
+                ],
+                "unite": "cm",
+                "reference": "piece"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "manche-g",
+        "nom": "Manche gauche",
+        "miroirDe": "manche-d",
+        "noteMiroir": "Tricoter la manche gauche en sens inverse."
+      },
+      {
+        "id": "encolure",
+        "nom": "Bande d’encolure",
+        "etapes": [
+          {
+            "id": "enc-1",
+            "titre": "Côtes de l’encolure",
+            "pages": [
+              3
+            ],
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Avec les aiguilles 5,5 mm, monter 98 mailles et tricoter 2 cm en côtes 2/2. Faire un rang endroit puis quelques rangs de jersey d’une autre couleur.",
+                "points": [
+                  "cotes22"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "assemblage",
+        "nom": "Assemblage",
+        "etapes": [
+          {
+            "id": "ass-1",
+            "titre": "Coutures et bande",
+            "pages": [
+              3
+            ],
+            "instructions": [
+              {
+                "type": "texte",
+                "texte": "Monter les manches au corps par le raglan (le plus petit côté correspond au devant). Faire les coutures des côtés et des dessous de manches. Coudre la bande d’encolure maille par maille à points arrière sur l’endroit du travail."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": "Transcription de travail à partir de photos papier. Les séquences de diminutions colorées, les augmentations de manches et le diagramme doivent être vérifiés sur les pages originales avant de tricoter.",
+    "aVerifier": [
+      "IMPORTANT : les longues séquences de diminutions par couleur sur les pages 2 et 3 ne sont pas entièrement transcrites. Utiliser les photos originales pour ces passages.",
+      "Les chiffres du panneau et les augmentations de manche doivent être revérifiés selon la taille choisie.",
+      "Le diagramme de 34 mailles est conservé en photo, pas reconstruit."
+    ]
+  }
+]

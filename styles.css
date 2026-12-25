@@ -299,3 +299,11 @@ body.main-gauche .t-boutons { flex-direction: row-reverse; }
 .video-perso video { width: 100%; max-width: 640px; border-radius: 14px; background: #000; display: block; margin-bottom: 6px; }
 .video-absente { padding: 10px; border-radius: 12px; background: var(--sable); margin-bottom: 6px; }
 .t-outils button.avec-tutos { background: var(--rose); }
+
+/* V3 : catégories, journal et aide */
+.categories{display:flex;gap:10px;overflow-x:auto;padding:4px 0 14px;scroll-snap-type:x mandatory}
+.categorie{min-width:100px;display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--bord);border-radius:20px;padding:12px;background:var(--carte);box-shadow:var(--ombre);scroll-snap-align:start}
+.categorie span{font-size:1.7rem}.categorie small{color:var(--doux)}.categorie.on{background:var(--rose);border-color:var(--accent)}
+.journal-carte .couverture{border-radius:14px}.journal-carte h3{margin-top:12px}
+.t-outils button[data-a="besoin-aide"]{background:var(--rose);min-width:110px;font-weight:700}
+@media(max-width:640px){.t-outils button{min-width:65px}.t-outils button[data-a="besoin-aide"]{min-width:100px}}

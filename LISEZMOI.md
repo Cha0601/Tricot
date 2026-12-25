@@ -1,10 +1,23 @@
 # 🧶 Tricot : mon application de tricot pour iPad
 
-**Version actuelle : 2.0.0** (format des données : 2)
+**Version actuelle : 3.0.0** (format des données : 2)
 
 ---
 
 ## Historique des versions
+
+### 3.0.0 (V3) : tes trois patrons, tes tutos, ton journal
+- Trois vrais patrons préparés dans la bibliothèque : **Bonnet Bold**, **Bonnet Bourbon**, **Pull HONORÉE** (avec photos/pages originales). Si Bonnet Bold existe déjà, on lui ajoute les photos manquantes sans toucher à ton projet ni le dupliquer.
+- **Important : HONORÉE est partiellement transcrit**. Les séquences de raglan et d’augmentations codées par couleur doivent être vérifiées sur les photos avant de tricoter. L’app signale les passages à vérifier ; aucun chiffre douteux n’a été inventé.
+- Catégories visuelles (bonnets, pulls, etc.), en plus des filtres.
+- Tutos supplémentaires reliés aux points/étapes, avec des liens de démonstration issus des patrons et de recherches vidéo. YouTube nécessite Internet.
+- **Besoin d’aide ?** accessible pendant le tricot : explications, vidéos et page originale, sans perdre le compteur.
+- Journal des ouvrages terminés : photo, destinataire, modifications, laine, souvenirs et note personnelle.
+- Outils : convertisseur cm/rangs, aide à la répartition des augmentations, glossaire.
+- Bibliothèque initiale installée une seule fois, sans écraser les données locales. Les photos sont copiées dans IndexedDB et incluses dans tes sauvegardes habituelles.
+- Format de données toujours **2**, donc aucune migration destructive ; mise à jour de l’app **3.0.0**.
+
+
 
 ### 2.0.0 (V2) : laine, matériel et tutos
 - **Stock de laine** : fiche complète (marque, nom, composition, épaisseur, aiguilles conseillées, métrage et poids, couleur avec pastille ou photo, bain, pelotes, emplacement, achat, prix). Le métrage total et le métrage disponible sont calculés. Boutons − / + pour ajuster vite le nombre de pelotes.
@@ -43,7 +56,7 @@ L'app doit être mise en ligne pour que Safari puisse l'installer. On utilise **
 > 🔒 Seul le **code** de l'app est en ligne. Tes patrons, projets et photos restent **uniquement sur ton iPad**.
 
 ### Étape 1 : décompresser le zip
-Dans l'app **Fichiers**, touche le fichier `tricot-v2.0.0.zip`. Un dossier `tricot` apparaît avec tous les fichiers dedans.
+Dans l'app **Fichiers**, touche le fichier `tricot-v3.0.0.zip`. Un dossier `tricot` apparaît avec tous les fichiers dedans.
 
 ### Étape 2 : créer un compte GitHub
 1. Dans Safari, va sur **github.com** et touche **Sign up**.
@@ -127,6 +140,7 @@ Le format est décrit dans `FORMAT-JSON.md`.
 | `import.js` | Contrôle des patrons + prompt de transcription |
 | `db.js` | Stockage sur l'iPad + migrations du format |
 | `sauvegarde.js` | Sauvegarde et restauration |
+| `v3.js`, `patrons-inclus.json`, images JPG | Bibliothèque intégrée, photos, journal, outils |
 | `stock.js` | Laine, matériel, « Que puis-je faire ? », liste de courses |
 | `tutos.js` | Tutos, vidéos et liens avec les patrons |
 | `demo.js` / `demo-pull-raglan.json` | Patron de démonstration fictif |
@@ -166,3 +180,18 @@ Le format est décrit dans `FORMAT-JSON.md`.
 11. **Ma vidéo** : filme une courte vidéo dans un tuto, relis-la, ferme l'app, rouvre-la : elle est toujours là. Teste « Exporter la vidéo ».
 12. **Mode tricot** : sur Dos > Raglan, le bouton 🎬 Tutos est rose avec un nombre. Relie un autre tuto à l'étape, puis retire-le.
 13. **Sauvegarde / restauration** : le résumé compte les laines, le matériel et les tutos. Restaure ensuite une ancienne sauvegarde V1 : elle s'ouvre sans erreur (le stock est alors vide, c'est normal).
+
+
+## Tests V3 à faire sur iPad
+1. **Sauvegarde d’abord** : Réglages > Sauvegarder vers Fichiers. Puis remplace tous les fichiers du dépôt GitHub (y compris les huit fichiers JPG des patrons, indispensables aux photos) et attends le bandeau de mise à jour.
+2. Réglages : version **3.0.0**. `tests.html` doit rester vert.
+3. Dans Patrons : catégories **Bonnet** (Bold et Bourbon) et **Pull** (HONORÉE). Si Bold était déjà présent, il ne doit pas y avoir de doublon.
+4. Ouvre chaque patron : photo de couverture, pages originales (onglet Photos), tailles, étapes et matériel.
+5. Bourbon : choisir **Adulte S/M**, voir les chiffres correspondants et la grille originale depuis le mode tricot.
+6. HONORÉE : le bandeau d’avertissement est visible. Ne pas tricoter les séquences de raglan sur la seule base de la transcription ; consulter les pages colorées.
+7. Commencer un bonnet, cliquer **+1 rang**, changer d’étape, fermer l’app, rouvrir et vérifier la reprise.
+8. En mode tricot, toucher **Besoin d’aide ?** : les points et les tutos associés s’affichent. Les vidéos YouTube demandent Internet.
+9. Dans Laine > Que puis-je faire ? : vérifier les suggestions et la liste de courses par taille.
+10. Terminer un projet test, puis ouvrir Journal et ajouter une photo et des commentaires.
+11. Outils : 20 rangs pour 10 cm et 15 cm donnent environ 30 rangs.
+12. Sauvegarder et restaurer : vérifier les patrons, les photos, le stock et les projets.

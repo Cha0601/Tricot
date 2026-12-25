@@ -66,3 +66,12 @@ FORMAT ATTENDU (exemple réduit) :
   "aVerifier": []
 }
 ```
+
+
+## Contrôles supplémentaires pour Claude (V3)
+- Ne jamais mettre un antislash devant `_` dans une adresse YouTube : `VTfL_AfC9YI`, pas `VTfL\_AfC9YI`.
+- Pour une séquence répétée, mettre la répétition sur le bloc `sequence` ; chaque tour interne est de type `texte` avec `rangs: 1`.
+- Ne jamais inventer une valeur illisible ou une séquence de diminutions colorée : mettre un avertissement dans `aVerifier` et indiquer la page.
+- Les valeurs par taille doivent être des listes de la même longueur que `tailles`, même pour une seule taille.
+- Ne pas oublier les identifiants de points cités dans les instructions. Vérifier chaque lien YouTube.
+- Renvoyer un JSON valide sans commentaires ni caractères d’échappement interdits.

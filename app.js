@@ -37,6 +37,7 @@ const photoCache = new Map();
 async function demarrer() {
   try { await DB.init(); }
   catch (e) { $('#app').innerHTML = `<div class="carte bloc-erreur"><b>Impossible d’ouvrir les données.</b><br>${esc(e.message)}</div>`; return; }
+  await V3.chargerBibliotheque();
   await chargerDonnees();
   appliquerReglages();
   window.addEventListener('hashchange', () => { window.scrollTo(0, 0); rendre(); });
@@ -101,7 +102,9 @@ async function rendre() {
       case 'tutos': h = vTutos(); break;
       case 'tuto': h = vTuto(a); break;
       case 'tuto-edit': h = vTutoEdit(a); break;
-      case 'journal': h = vBientot('Journal des ouvrages', 'V3', 'Tes ouvrages terminés avec photos, dates, laine utilisée, modifications et commentaires. Les projets que tu termines dès maintenant y apparaîtront.'); break;
+      case 'journal': h = vJournalV3(); break;
+      case 'journal-fiche': h = vJournalFiche(a); break;
+      case 'outils': h = vOutilsV3(); break;
       case 'reglages': h = await vReglages(); break;
       default: h = vAccueil();
     }
@@ -126,7 +129,7 @@ async function rendreSansBouger() {
 }
 
 function majOnglets(ecran) {
-  const groupe = { patron: 'patrons', editer: 'patrons', json: 'patrons', import: 'patrons', demarrer: 'patrons', courses: 'patrons',
+  const groupe = { 'journal-fiche': 'journal', patron: 'patrons', editer: 'patrons', json: 'patrons', import: 'patrons', demarrer: 'patrons', courses: 'patrons',
     'laine-voir': 'laine', 'laine-fiche': 'laine', 'materiel-fiche': 'laine', tuto: 'tutos', 'tuto-edit': 'tutos' }[ecran] || ecran;
   $$('#onglets a').forEach(a => a.classList.toggle('on', a.dataset.o === groupe));
 }
@@ -266,6 +269,7 @@ function vAccueil() {
     <button class="carte raccourci" data-a="aller" data-h="laine"><span>🧶</span>Ma laine <small>${fmtM(LAINE.metrageStock(E.laines, E.projets).libre)} disponibles</small></button>
     <button class="carte raccourci" data-a="aller" data-h="laine/idees"><span>💡</span>Que puis-je faire ?</button>
     <button class="carte raccourci" data-a="aller" data-h="tutos"><span>🎬</span>Tutos <small>${E.tutos.length}</small></button>
+    <button class="carte raccourci" data-a="aller" data-h="outils"><span>🧮</span>Mes outils</button>
   </div>`;
   if (!E.patrons.length) h += `<div class="carte accueil-demo"><h3>Bienvenue 🧶</h3><p>Pour découvrir l’app, charge le patron de démonstration (un pull raglan fictif avec 5 tailles, un panneau ajouré, un « en même temps » et une manche en sens inverse).</p><button class="btn principal" data-a="charger-demo">Charger le patron démo</button></div>`;
   return h;
@@ -288,6 +292,7 @@ function vPatrons() {
   return `<header class="entete"><h1>Patrons</h1><div class="entete-actions">
       <button class="btn" data-a="aller" data-h="import">Importer</button>
       <button class="btn principal" data-a="aller" data-h="editer/nouveau">+ Nouveau</button></div></header>
+    ${cartesCategories()}
     <div class="filtres">
       <input type="search" class="recherche" placeholder="Rechercher : titre, marque, tag, fil…" data-filtre="q" value="${esc(f.q)}">
       <div class="filtres-ligne">
@@ -820,6 +825,7 @@ function vDemarrer(pid) {
   const d = E.dem;
   const pel = d.i != null ? ((p.materiel && p.materiel.fils) || []).map(f => MODELE.valeurPour(f.pelotes, d.i)).filter(x => x != null) : [];
   return `<header class="entete"><button class="retour" data-a="aller" data-h="patron/${p.id}">‹ ${esc(p.titre)}</button><h1>Commencer ce projet</h1></header>
+    ${p.sourceStatut === 'a-verifier' ? `<div class="carte bloc-alerte"><b>⚠️ Transcription à vérifier</b><p>Les séquences colorées du raglan et des manches ne sont pas entièrement vérifiées. Garde les pages originales sous les yeux.</p></div>` : ''}
     <div class="carte"><h3>Ma taille</h3><div class="choix-gros">${p.tailles.map((t, k) => `<button class="puce gros ${d.i === k ? 'on' : ''}" data-a="dem-taille" data-i="${k}">${esc(t)}</button>`).join('')}</div>
       ${pel.length ? `<p class="doux">Pour cette taille : ${pel.join(' + ')} pelote(s).</p>` : ''}</div>
     <div class="carte grille-champs">
@@ -902,6 +908,7 @@ function vTricot() {
       <button data-a="t-note">📝<span>Note</span></button>
       <button data-a="t-photo">📷<span>Photo</span></button>
       <button data-a="t-mesure">📏<span>Mesure</span></button>
+      <button data-a="besoin-aide">💡<span>Besoin d’aide ?</span></button>
       <button data-a="t-tutos" class="${nbTutos ? 'avec-tutos' : ''}">🎬<span>Tutos${nbTutos ? ' (' + nbTutos + ')' : ''}</span></button>
     </div>
     ${piece.estMiroir ? `<div class="bandeau miroir">↔︎ Sens inverse de « ${esc(piece.source)} » : droite et gauche sont inversées.</div>` : ''}
@@ -1425,7 +1432,7 @@ const ACTIONS = {
   }
 };
 
-Object.assign(ACTIONS, ACTIONS_STOCK, ACTIONS_TUTOS);
+Object.assign(ACTIONS, ACTIONS_STOCK, ACTIONS_TUTOS, ACTIONS_V3);
 
 /* Objectifs atteints dans l'étape en cours (hors « en même temps ») */
 function objectifsAtteints(c) {

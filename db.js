@@ -4,18 +4,28 @@
    Stockage local sur l'iPad (IndexedDB) + migrations du format.
    ========================================================= */
 
-const APP_VERSION = '1.0.0';      // version de l'application
-const SCHEMA_DONNEES = 1;         // version du format des données
+const APP_VERSION = '2.0.0';      // version de l'application
+const SCHEMA_DONNEES = 2;         // version du format des données
 const DB_NOM = 'tricot';
-const DB_VERSION_IDB = 1;         // structure technique de la base (magasins)
-const MAGASINS = ['patrons', 'projets', 'photos', 'reglages', 'secours'];
-const MAGASINS_SAUVEGARDE = ['patrons', 'projets', 'photos', 'reglages'];
+const DB_VERSION_IDB = 2;         // structure technique de la base (magasins)
+const MAGASINS = ['patrons', 'projets', 'photos', 'reglages', 'secours', 'laines', 'materiel', 'tutos', 'videos'];
+/* Les vidéos personnelles ne sont PAS dans la sauvegarde principale (trop lourdes) :
+   elles s'exportent une par une depuis leur tuto. */
+const MAGASINS_SAUVEGARDE = ['patrons', 'projets', 'photos', 'reglages', 'laines', 'materiel', 'tutos'];
 
 /* Migrations du format des données.
    Quand le format change (SCHEMA_DONNEES passe de 1 à 2), on ajoute ici :
      2: (d) => { ...transformer d.patrons, d.projets... ; return d; }
    La même fonction sert pour la base de l'iPad ET pour les anciennes sauvegardes. */
 const MIGRATIONS = {
+  /* V1 -> V2 : stock de laine, matériel et tutos (nouveaux), réservations de laine dans les projets */
+  2: (d) => {
+    d.laines = d.laines || [];
+    d.materiel = d.materiel || [];
+    d.tutos = d.tutos || [];
+    (d.projets || []).forEach(p => { if (!Array.isArray(p.laines)) p.laines = []; });
+    return d;
+  }
 };
 
 function migrerDonnees(d, depuis) {

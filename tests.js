@@ -76,6 +76,49 @@ function lancerTests() {
   test('Migration : données au format actuel inchangées', () => { const d = migrerDonnees({ patrons: [{ id: 1 }], projets: [], photos: [], reglages: [] }, SCHEMA_DONNEES); egal(d.patrons, [{ id: 1 }]); egal(d.schemaDonnees, SCHEMA_DONNEES); });
   test('Migration : refuse une sauvegarde plus récente', () => { let ok = false; try { migrerDonnees({}, SCHEMA_DONNEES + 1); } catch (e) { ok = true; } vrai(ok); });
 
+  // ---------- V2 : laine, matériel, tutos ----------
+  const L = (o) => Object.assign({ id: 'l1', marque: 'M', nom: 'N', epaisseur: 'DK', metrage: 125, pelotes: 12 }, o);
+  test('V2 Épaisseur identique / proche / non', () => { egal(LAINE.compatEpaisseur('DK', 'dk'), 'meme'); egal(LAINE.compatEpaisseur('DK', 'Worsted'), 'proche'); egal(LAINE.compatEpaisseur('Lace', 'Bulky'), 'non'); egal(LAINE.compatEpaisseur('', 'DK'), 'inconnu'); });
+  test('V2 Métrage total du stock', () => egal(LAINE.metrageStock([L(), L({ id: 'l2', pelotes: 2, metrage: 100 })], []), { total: 1700, libre: 1700, inconnu: 0 }));
+  test('V2 Pelotes réservées par un projet en cours', () => { const pr = [{ statut: 'en cours', laines: [{ laineId: 'l1', pelotes: 10 }] }]; const d = LAINE.dispo(L(), pr); egal([d.reservees, d.libres, d.metrageLibre], [10, 2, 250]); });
+  test('V2 Projet terminé : plus de réservation', () => egal(LAINE.dispo(L(), [{ statut: 'terminé', laines: [{ laineId: 'l1', pelotes: 10 }] }]).libres, 12));
+  test('V2 Besoin en mètres pour ma taille (11 × 125 = 1375 m)', () => egal(LAINE.besoinFil(demo().materiel.fils[0], 2).metres, 1375));
+  test('V2 Tailles d’aiguilles lues dans le texte', () => { egal(LAINE.taillesAiguilles('Aiguilles n°3,5'), [3.5]); egal(LAINE.taillesAiguilles('Aiguille circulaire n°3,5 (40 cm) pour l’encolure'), [3.5]); egal(LAINE.taillesAiguilles('4 et 4,5 mm'), [4, 4.5]); });
+  test('V2 Patron démo faisable avec assez de laine et les aiguilles', () => {
+    const mat = [{ type: 'Aiguilles droites', taille: 3.5, quantite: 1 }, { type: 'Aiguilles droites', taille: 4, quantite: 1 }, { type: 'Aiguille circulaire', taille: 3.5, quantite: 1 }];
+    vrai(LAINE.analyser(demo(), 2, [L()], mat, []).faisable);
+  });
+  test('V2 Aiguille circulaire demandée : des aiguilles droites ne suffisent pas', () => {
+    const a = LAINE.analyser(demo(), 2, [L()], [{ type: 'Aiguilles droites', taille: 3.5 }, { type: 'Aiguilles droites', taille: 4 }], []);
+    egal(a.aiguilles.filter(x => x.manque).map(x => x.circulaire), [true]);
+  });
+  test('V2 Pas faisable s’il manque une aiguille', () => vrai(!LAINE.analyser(demo(), 2, [L()], [{ type: 'Aiguilles droites', taille: 4 }], []).faisable));
+  test('V2 Laine insuffisante -> à acheter', () => egal(LAINE.analyser(demo(), 2, [L({ pelotes: 5 })], [], []).fils[0].etat, 'manque'));
+  test('V2 Liste de courses : pelotes manquantes', () => {
+    const lc = LAINE.listeCourses(demo(), 2, [L({ pelotes: 5 })], [], []); // besoin 1375 m, dispo 625 m -> 750 m = 6 pelotes
+    const l = lc.lignes.find(x => x.type === 'laine'); egal([l.metres, l.pelotes], [750, 6]);
+  });
+  test('V2 Épaisseur proche = à vérifier', () => egal(LAINE.analyser(demo(), 0, [L({ epaisseur: 'Worsted' })], [], []).fils[0].etat, 'a-verifier'));
+  test('V2 Consommation en fin de projet', () => { egal(LAINE.appliquerConsommation({ pelotes: 12 }, 9.5), 2.5); egal(LAINE.appliquerConsommation({ pelotes: 2 }, 5), 0); });
+  test('V2 Liens d’idées préremplis', () => { const li = LAINE.liensIdees(L()); vrai(li.ravelry.includes('weight=dk')); vrai(li.pinterest.includes('DK')); vrai(li.google.startsWith('https://www.google.com/search?q=')); });
+  test('V2 Identifiant YouTube (watch, youtu.be, shorts)', () => {
+    egal(TUTOS.idYoutube('https://www.youtube.com/watch?v=abcdefghijk&t=30'), 'abcdefghijk');
+    egal(TUTOS.idYoutube('https://youtu.be/abcdefghijk?si=xyz'), 'abcdefghijk');
+    egal(TUTOS.idYoutube('https://youtube.com/shorts/abcdefghijk'), 'abcdefghijk');
+    egal(TUTOS.idYoutube('https://exemple.fr'), null);
+  });
+  test('V2 Début de vidéo (t=1m30s)', () => egal(TUTOS.debutYoutube('https://youtu.be/abcdefghijk?t=1m30s'), 90));
+  test('V2 Tuto relié par mot-clé, sans accent ni majuscule', () => {
+    const ts = [{ id: 'a', titre: 'Surjet simple', motsCles: ['surjet'] }, { id: 'b', titre: 'Jeté', motsCles: [] }, { id: 'c', titre: '2 m. ens.', motsCles: [] }];
+    egal(TUTOS.correspondants('1 SURJET simple, 2 m. ens. à l’end.', ts).map(t => t.id), ['a', 'c']);
+    egal(TUTOS.correspondants('1 jete', ts).map(t => t.id), ['b']);
+    egal(TUTOS.correspondants('surjeter', ts).length, 0);
+  });
+  test('V2 Migration 1 → 2 : stock vide et projets conservés', () => {
+    const d = migrerDonnees({ patrons: [{ id: 'p' }], projets: [{ id: 'x', statut: 'en cours' }], photos: [], reglages: [] }, 1);
+    egal([d.laines, d.materiel, d.tutos, d.projets[0].laines, d.patrons.length, d.schemaDonnees], [[], [], [], [], 1, 2]);
+  });
+
   return res;
 }
 if (typeof module !== 'undefined') module.exports = { lancerTests };

@@ -14,6 +14,7 @@ const SAUVEGARDE = {
       schemaDonnees: SCHEMA_DONNEES,
       date: new Date().toISOString(),
       patrons: d.patrons, projets: d.projets, photos: d.photos,
+      laines: d.laines, materiel: d.materiel, tutos: d.tutos,
       reglages: d.reglages.filter(r => r.id !== 'schemaDonnees')
     };
     const texte = JSON.stringify(obj);
@@ -24,7 +25,8 @@ const SAUVEGARDE = {
   resume(obj) {
     return {
       date: obj.date, versionApp: obj.versionApp,
-      patrons: (obj.patrons || []).length, projets: (obj.projets || []).length, photos: (obj.photos || []).length
+      patrons: (obj.patrons || []).length, projets: (obj.projets || []).length, photos: (obj.photos || []).length,
+      laines: (obj.laines || []).length, materiel: (obj.materiel || []).length, tutos: (obj.tutos || []).length
     };
   },
 
@@ -33,7 +35,8 @@ const SAUVEGARDE = {
     let obj;
     try { obj = JSON.parse(texte); } catch (e) { throw new Error('Ce fichier n’est pas une sauvegarde lisible.'); }
     if (!obj || obj.format !== 'tricot-sauvegarde') throw new Error('Ce fichier n’est pas une sauvegarde de l’app Tricot.');
-    const d = migrerDonnees({ patrons: obj.patrons || [], projets: obj.projets || [], photos: obj.photos || [], reglages: obj.reglages || [] }, obj.schemaDonnees || 1);
+    const d = migrerDonnees({ patrons: obj.patrons || [], projets: obj.projets || [], photos: obj.photos || [], reglages: obj.reglages || [],
+      laines: obj.laines || [], materiel: obj.materiel || [], tutos: obj.tutos || [] }, obj.schemaDonnees || 1);
     return { donnees: d, resume: this.resume(obj) };
   },
 

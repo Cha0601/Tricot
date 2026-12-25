@@ -25,7 +25,11 @@ const E = {
   brouillon: null, brouillonId: null, brouillonRapport: null,
   jsonTexte: null, jsonRapport: null,
   importTexte: '', importRes: null,
-  dem: null, sauvegarde: null, wakeLock: null, wakeOk: null
+  dem: null, sauvegarde: null, wakeLock: null, wakeOk: null,
+  /* V2 */
+  laines: [], materiel: [], tutos: [],
+  filtresLaine: { q: '', ep: '' }, filtresTuto: { q: '', cat: '' },
+  coursesPid: null, coursesIdx: null, photosAjoutees: [], ancienPhotos: [], videosAjoutees: [], videosRetirees: []
 };
 const photoCache = new Map();
 
@@ -49,6 +53,9 @@ async function demarrer() {
 async function chargerDonnees() {
   E.patrons = await DB.tout('patrons');
   E.projets = await DB.tout('projets');
+  E.laines = await DB.tout('laines');
+  E.materiel = await DB.tout('materiel');
+  E.tutos = await DB.tout('tutos');
   E.reglages = {};
   (await DB.tout('reglages')).forEach(r => { E.reglages[r.id] = r.valeur; });
 }
@@ -86,7 +93,14 @@ async function rendre() {
       case 'import': h = vImport(); break;
       case 'demarrer': h = vDemarrer(a); break;
       case 'tricot': h = vTricot(a); break;
-      case 'laine': h = vBientot('Stock de laine', 'V2', 'Ton stock de laine, le calcul du métrage, « Que puis-je faire avec ma laine ? » et la liste de courses.'); break;
+      case 'laine': h = vStock(a, b); break;
+      case 'laine-voir': h = vLaineVoir(a); break;
+      case 'laine-fiche': h = vLaineFiche(a); break;
+      case 'materiel-fiche': h = vMaterielFiche(a); break;
+      case 'courses': h = vCourses(a); break;
+      case 'tutos': h = vTutos(); break;
+      case 'tuto': h = vTuto(a); break;
+      case 'tuto-edit': h = vTutoEdit(a); break;
       case 'journal': h = vBientot('Journal des ouvrages', 'V3', 'Tes ouvrages terminés avec photos, dates, laine utilisée, modifications et commentaires. Les projets que tu termines dès maintenant y apparaîtront.'); break;
       case 'reglages': h = await vReglages(); break;
       default: h = vAccueil();
@@ -98,6 +112,7 @@ async function rendre() {
   $('#app').innerHTML = h;
   majOnglets(ecran);
   hydraterPhotos();
+  if (ecran === 'tuto') hydraterVideos();
   if (ecran === 'patrons') majListePatrons();
   if (plein) { garderEcranAllume(); activerBalayage(); }
 }
@@ -111,7 +126,8 @@ async function rendreSansBouger() {
 }
 
 function majOnglets(ecran) {
-  const groupe = { patron: 'patrons', editer: 'patrons', json: 'patrons', import: 'patrons', demarrer: 'patrons' }[ecran] || ecran;
+  const groupe = { patron: 'patrons', editer: 'patrons', json: 'patrons', import: 'patrons', demarrer: 'patrons', courses: 'patrons',
+    'laine-voir': 'laine', 'laine-fiche': 'laine', 'materiel-fiche': 'laine', tuto: 'tutos', 'tuto-edit': 'tutos' }[ecran] || ecran;
   $$('#onglets a').forEach(a => a.classList.toggle('on', a.dataset.o === groupe));
 }
 
@@ -247,6 +263,9 @@ function vAccueil() {
     <button class="carte raccourci" data-a="aller" data-h="patrons"><span>📚</span>Mes patrons <small>${E.patrons.length}</small></button>
     <button class="carte raccourci" data-a="aller" data-h="editer/nouveau"><span>✍️</span>Saisir un patron</button>
     <button class="carte raccourci" data-a="aller" data-h="import"><span>📥</span>Importer un JSON</button>
+    <button class="carte raccourci" data-a="aller" data-h="laine"><span>🧶</span>Ma laine <small>${fmtM(LAINE.metrageStock(E.laines, E.projets).libre)} disponibles</small></button>
+    <button class="carte raccourci" data-a="aller" data-h="laine/idees"><span>💡</span>Que puis-je faire ?</button>
+    <button class="carte raccourci" data-a="aller" data-h="tutos"><span>🎬</span>Tutos <small>${E.tutos.length}</small></button>
   </div>`;
   if (!E.patrons.length) h += `<div class="carte accueil-demo"><h3>Bienvenue 🧶</h3><p>Pour découvrir l’app, charge le patron de démonstration (un pull raglan fictif avec 5 tailles, un panneau ajouré, un « en même temps » et une manche en sens inverse).</p><button class="btn principal" data-a="charger-demo">Charger le patron démo</button></div>`;
   return h;
@@ -354,6 +373,7 @@ function ongResume(p) {
     <div class="actions-bas">
       <button class="btn" data-a="aller" data-h="editer/${p.id}">✏️ Modifier</button>
       <button class="btn" data-a="aller" data-h="json/${p.id}">{ } Modifier en JSON</button>
+      <button class="btn" data-a="aller" data-h="courses/${p.id}">🛒 Liste de courses</button>
       <button class="btn" data-a="exporter-patron" data-id="${p.id}">📤 Exporter le JSON</button>
       <button class="btn danger" data-a="suppr-patron" data-id="${p.id}">Supprimer</button>
     </div>`;
@@ -390,7 +410,7 @@ function ongMateriel(p) {
 function liste(l) { return (l || []).length ? `<ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="doux">—</p>'; }
 
 function ongPoints(p) {
-  return (p.points || []).map(pt => `<div class="carte" id="point-${esc(pt.id)}"><h3>${esc(pt.nom)}</h3><p class="pre">${esc(pt.explication || '')}</p></div>`).join('')
+  return (p.points || []).map(pt => { const ts = tutosPourPoint(pt); return `<div class="carte" id="point-${esc(pt.id)}"><h3>${esc(pt.nom)}</h3><p class="pre">${esc(pt.explication || '')}</p>${ts.length ? `<div class="liens">${ts.map(puceTuto).join('')}</div>` : ''}</div>`; }).join('')
     + ((p.diagrammes || []).length ? `<h2 class="titre-section">Diagrammes</h2>` + p.diagrammes.map(d => carteDiagramme(p, d)).join('') : '')
     || '<div class="carte vide-msg">Aucun point renseigné.</div>';
 }
@@ -549,7 +569,8 @@ function renduListe(liste, ctx, chemin, decal) {
 function feuillePoint(p, id) {
   const pt = (p.points || []).find(x => x.id === id);
   if (!pt) return toast('Point introuvable');
-  feuille(pt.nom, `<p class="pre grand-texte">${esc(pt.explication || '')}</p>`);
+  const ts = tutosPourPoint(pt);
+  feuille(pt.nom, `<p class="pre grand-texte">${esc(pt.explication || '')}</p>${ts.length ? `<div class="liens">${ts.map(puceTuto).join('')}</div>` : ''}`);
 }
 function feuilleDiagramme(p, id) {
   const d = (p.diagrammes || []).find(x => x.id === id);
@@ -606,7 +627,7 @@ function champ(label, chemin, opt = {}) {
   const attrs = `data-path="${chemin}" data-kind="${opt.kind || ''}" placeholder="${esc(opt.ph || '')}"`;
   const input = opt.zone
     ? `<textarea ${attrs} rows="${opt.rows || 3}">${esc(v)}</textarea>`
-    : `<input ${attrs} value="${esc(v)}" ${opt.liste ? `list="${opt.liste}"` : ''} ${opt.kind === 'nombre' ? 'inputmode="decimal"' : ''}>`;
+    : `<input ${opt.type ? `type="${opt.type}"` : ''} ${attrs} value="${esc(v)}" ${opt.liste ? `list="${opt.liste}"` : ''} ${opt.kind === 'nombre' ? 'inputmode="decimal"' : ''}>`;
   return `<label class="champ ${opt.cls || ''}"><span>${esc(label)}</span>${input}${opt.aide ? `<small class="doux">${esc(opt.aide)}</small>` : ''}</label>`;
 }
 function selectChamp(label, chemin, options, opt = {}) {
@@ -749,7 +770,7 @@ function rapportHTML(r) {
 }
 
 /* Champs internes (photos, dates) : gardés hors du JSON partagé */
-const CHAMPS_INTERNES = ['id', 'photoModele', 'pagesOriginales', 'ajouteLe', 'majLe'];
+const CHAMPS_INTERNES = ['id', 'photoModele', 'pagesOriginales', 'ajouteLe', 'majLe', 'liensTutos'];
 function versJSONPartage(p) {
   const c = clone(p);
   CHAMPS_INTERNES.forEach(k => delete c[k]);
@@ -794,8 +815,7 @@ function vDemarrer(pid) {
   const p = patron(pid);
   if (!p) return `<div class="carte vide-msg">Patron introuvable.</div>`;
   if (!E.dem || E.dem.pid !== pid) {
-    const f = ((p.materiel && p.materiel.fils) || [])[0];
-    E.dem = { pid, i: null, nom: p.titre, aiguilles: ((p.materiel && p.materiel.aiguilles) || []).join(', '), laine: f ? [f.qualite, f.coloris].filter(Boolean).join(', ') : '', date: auj() };
+    E.dem = { pid, i: null, nom: p.titre, aiguilles: ((p.materiel && p.materiel.aiguilles) || []).join(', '), laine: '', date: auj(), reserv: {} };
   }
   const d = E.dem;
   const pel = d.i != null ? ((p.materiel && p.materiel.fils) || []).map(f => MODELE.valeurPour(f.pelotes, d.i)).filter(x => x != null) : [];
@@ -806,9 +826,9 @@ function vDemarrer(pid) {
       <label class="champ"><span>Nom du projet</span><input data-dem="nom" value="${esc(d.nom)}"></label>
       <label class="champ"><span>Date de début</span><input type="date" data-dem="date" value="${esc(d.date)}"></label>
       <label class="champ"><span>Aiguilles utilisées</span><input data-dem="aiguilles" value="${esc(d.aiguilles)}"></label>
-      <label class="champ"><span>Laine utilisée</span><textarea data-dem="laine" rows="2" placeholder="Marque, coloris, bain, nombre de pelotes">${esc(d.laine)}</textarea>
-      <small class="doux">En V2 : choix direct dans ton stock, avec réservation des pelotes.</small></label>
     </div>
+    <div class="carte"><h3>🧶 Laine de mon stock</h3>${blocLaineDemarrage(p, d)}
+      <label class="champ"><span>Notes sur la laine (autre laine, bain…)</span><textarea data-dem="laine" rows="2" placeholder="Marque, coloris, bain, nombre de pelotes">${esc(d.laine)}</textarea></label></div>
     <div class="actions-bas"><button class="btn principal large" data-a="creer-projet">🧶 Commencer</button></div>`;
 }
 
@@ -860,6 +880,8 @@ function vTricot() {
   const motif = nMotif ? MODELE.motifRang(pp.motif || 0, nMotif) : null; // le motif continue d'une étape à l'autre
   const refs = MODELE.refsEtape(et, idx, p.tailles);
   const avPiece = MODELE.avancement(pr, piece);
+  const tutosEt = tutosPourEtape(p, et, c.cle, idx);
+  const nbTutos = tutosEt.manuels.length + tutosEt.auto.length;
 
   const journal = `${st.notes.length || st.photos.length || st.mesures.length ? `<div class="journal-etape"><h3>Mes notes sur cette étape</h3>
       ${st.notes.map((n, k) => `<div class="note"><small class="doux">${fmtDate(n.date)}</small> ${esc(n.texte)} <button class="btn-icone petit" data-a="suppr-journal" data-t="notes" data-k="${k}">✕</button></div>`).join('')}
@@ -880,6 +902,7 @@ function vTricot() {
       <button data-a="t-note">📝<span>Note</span></button>
       <button data-a="t-photo">📷<span>Photo</span></button>
       <button data-a="t-mesure">📏<span>Mesure</span></button>
+      <button data-a="t-tutos" class="${nbTutos ? 'avec-tutos' : ''}">🎬<span>Tutos${nbTutos ? ' (' + nbTutos + ')' : ''}</span></button>
     </div>
     ${piece.estMiroir ? `<div class="bandeau miroir">↔︎ Sens inverse de « ${esc(piece.source)} » : droite et gauche sont inversées.</div>` : ''}
     ${emts.length ? `<div class="bandeau emt-rappel">⚡ EN MÊME TEMPS : ne pas oublier la colonne de droite</div>` : ''}
@@ -963,7 +986,8 @@ async function vReglages() {
     <section class="carte"><h2>💾 Sauvegarder</h2>
       <p>Crée un fichier qui contient tout : patrons, projets, notes et photos. Enregistre-le dans l’app Fichiers (iCloud Drive ou OneDrive).</p>
       <p class="doux">Dernière sauvegarde : ${der ? new Date(der).toLocaleString('fr-FR') : 'jamais'}</p>
-      ${s ? `<div class="bloc-ok carte">Fichier prêt : ${esc(s.fichier.name)} (${(s.taille / 1048576).toFixed(1)} Mo · ${s.resume.patrons} patrons · ${s.resume.projets} projets · ${s.resume.photos} photos)</div>
+      <p class="doux">Les vidéos personnelles des tutos ne sont pas incluses (trop lourdes) : garde-les dans Photos ou exporte-les depuis chaque tuto.</p>
+      ${s ? `<div class="bloc-ok carte">Fichier prêt : ${esc(s.fichier.name)} (${(s.taille / 1048576).toFixed(1)} Mo · ${s.resume.patrons} patrons · ${s.resume.projets} projets · ${s.resume.laines} laines · ${s.resume.materiel} matériel · ${s.resume.tutos} tutos · ${s.resume.photos} photos)</div>
         <button class="btn principal large" data-a="partager-sauvegarde">📤 Enregistrer dans Fichiers</button>`
       : `<button class="btn principal large" data-a="preparer-sauvegarde">Préparer la sauvegarde</button>`}
     </section>
@@ -1006,10 +1030,19 @@ function enregistrerSW() {
 /* ---------------- Saisie ---------------- */
 function surSaisie(e) {
   const el = e.target;
-  if (el.dataset.path && E.brouillon && route()[0] === 'editer') {
+  if (el.dataset.path && E.brouillon && ['editer', 'laine-fiche', 'materiel-fiche', 'tuto-edit'].includes(route()[0])) {
     setChemin(E.brouillon, el.dataset.path, lireChamp(el.value, el.dataset.kind));
   } else if (el.dataset.filtre) {
     E.filtres[el.dataset.filtre] = el.value; majListePatrons();
+  } else if (el.dataset.filtreLaine !== undefined) {
+    E.filtresLaine[el.dataset.filtreLaine] = el.value; rendreGarderFocus(el);
+  } else if (el.dataset.filtreTuto !== undefined) {
+    E.filtresTuto[el.dataset.filtreTuto] = el.value; rendreGarderFocus(el);
+  } else if (el.dataset.reserv && E.dem) {
+    E.dem.reserv = E.dem.reserv || {};
+    const v = MODELE.nombre(el.value);
+    if (v > 0) E.dem.reserv[el.dataset.reserv] = v; else delete E.dem.reserv[el.dataset.reserv];
+    el.closest('.ligne-reserv').classList.toggle('on', v > 0);
   } else if (el.dataset.dem && E.dem) {
     E.dem[el.dataset.dem] = el.value;
   } else if (el.dataset.zone === 'import') {
@@ -1018,8 +1051,23 @@ function surSaisie(e) {
     E.jsonTexte = el.value;
   }
 }
+/* Rerendre une liste filtrée sans perdre le clavier dans la zone de recherche */
+async function rendreGarderFocus(el) {
+  const sel = el.dataset.filtreLaine !== undefined ? '[data-filtre-laine="q"]' : '[data-filtre-tuto="q"]';
+  const pos = el.selectionStart;
+  await rendreSansBouger();
+  const n = $(sel); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { /* rien */ } }
+}
+
 function surChangement(e) {
   const el = e.target;
+  if (el.dataset.lierTuto && el.value) {
+    const c = contexteTricot();
+    c.p.liensTutos = c.p.liensTutos || {};
+    c.p.liensTutos[c.cle] = (c.p.liensTutos[c.cle] || []).concat(el.value);
+    sauverPatron(c.p).then(() => { feuilleTutosEtape(contexteTricot()); rendreFond(); toast('Tuto relié à cette étape'); });
+    return;
+  }
   if (el.dataset.path && E.brouillon) {
     setChemin(E.brouillon, el.dataset.path, lireChamp(el.value, el.dataset.kind));
     if (el.dataset.rerendre) rendreSansBouger();
@@ -1205,10 +1253,13 @@ const ACTIONS = {
   'creer-projet': async () => {
     const p = patron(E.dem.pid);
     if (E.dem.i == null) { toast('Choisis d’abord ta taille'); return; }
+    const reserv = Object.entries(E.dem.reserv || {}).filter(([id, n]) => laine(id) && n > 0).map(([laineId, pelotes]) => ({ laineId, pelotes }));
+    const trop = reserv.filter(r => r.pelotes > LAINE.dispo(laine(r.laineId), E.projets).libres + 1e-9);
+    if (trop.length && !confirm(`Tu réserves plus de pelotes que tu n’en as de libres pour : ${trop.map(r => nomLaine(laine(r.laineId))).join(', ')}.\nContinuer quand même ?`)) return;
     const pieces = MODELE.piecesEffectives(p);
     const pr = {
       id: uid('prj'), patronId: p.id, nom: E.dem.nom || p.titre, taille: p.tailles[E.dem.i], tailleIndex: E.dem.i,
-      aiguilles: E.dem.aiguilles, laine: E.dem.laine, dateDebut: E.dem.date || auj(), dateFin: null, statut: 'en cours',
+      aiguilles: E.dem.aiguilles, laine: E.dem.laine, laines: reserv, dateDebut: E.dem.date || auj(), dateFin: null, statut: 'en cours',
       pieceActive: pieces[0] ? pieces[0].id : null, positions: {}, pieces: {}, etapes: {}, creeLe: maintenant()
     };
     await sauverProjet(pr);
@@ -1274,7 +1325,7 @@ const ACTIONS = {
     const c = contexteTricot();
     const refs = MODELE.refsEtape(c.et, c.pr.tailleIndex, c.p.tailles).points;
     const autres = (c.p.points || []).filter(x => !refs.includes(x.id));
-    const bloc = pt => `<details class="carte" ${refs.length === 1 ? 'open' : ''}><summary><b>${esc(pt.nom)}</b></summary><p class="pre grand-texte">${esc(pt.explication || '')}</p></details>`;
+    const bloc = pt => { const ts = tutosPourPoint(pt); return `<details class="carte" ${refs.length === 1 ? 'open' : ''}><summary><b>${esc(pt.nom)}</b>${ts.length ? ' 🎬' : ''}</summary><p class="pre grand-texte">${esc(pt.explication || '')}</p>${ts.length ? `<div class="liens">${ts.map(puceTuto).join('')}</div>` : ''}</details>`; };
     feuille('Points employés', `${refs.length ? '<h3>Dans cette étape</h3>' + refs.map(id => (c.p.points || []).find(x => x.id === id)).filter(Boolean).map(bloc).join('') : ''}${autres.length ? '<h3>Autres points du patron</h3>' + autres.map(bloc).join('') : ''}`);
   },
   't-diag': () => {
@@ -1326,6 +1377,7 @@ const ACTIONS = {
     feuille(c.pr.nom, `<p class="doux">Taille ${esc(c.pr.taille)} · commencé le ${fmtDate(c.pr.dateDebut)}${c.pr.aiguilles ? ' · ' + esc(c.pr.aiguilles) : ''}${c.pr.laine ? '<br>Laine : ' + esc(c.pr.laine) : ''}</p>
       <div class="liste-actions">
         <button class="btn large" data-a="aller" data-h="patron/${c.p.id}">📚 Voir la fiche du patron</button>
+        <button class="btn large" data-a="laine-projet">🧶 Laine du projet${(c.pr.laines || []).length ? ' (' + c.pr.laines.length + ')' : ''}</button>
         <button class="btn large" data-a="pause-projet">${c.pr.statut === 'en pause' ? '▶️ Reprendre le projet' : '⏸ Mettre en pause'}</button>
         <button class="btn large" data-a="terminer-projet">🏁 Projet terminé</button>
         <button class="btn large danger" data-a="suppr-projet">Supprimer le projet</button>
@@ -1334,10 +1386,7 @@ const ACTIONS = {
   },
   'pause-projet': async () => { const c = contexteTricot(); c.pr.statut = c.pr.statut === 'en pause' ? 'en cours' : 'en pause'; await sauverProjet(c.pr); fermerFeuille(); toast(c.pr.statut === 'en pause' ? 'Projet en pause' : 'Projet repris'); },
   'terminer-projet': async () => {
-    const c = contexteTricot();
-    if (!confirm('Marquer ce projet comme terminé ? Il ira dans le journal des ouvrages (V3).')) return;
-    c.pr.statut = 'terminé'; c.pr.dateFin = auj();
-    await sauverProjet(c.pr); fermerFeuille(); toast('🎉 Bravo !'); aller('accueil');
+    feuilleTerminer(contexteTricot().pr);
   },
   'suppr-projet': async () => {
     const c = contexteTricot();
@@ -1361,12 +1410,13 @@ const ACTIONS = {
     let a;
     try { a = SAUVEGARDE.analyser(await fs[0].text()); } catch (err) { alert(err.message); return; }
     const r = a.resume;
-    if (!confirm(`Sauvegarde du ${new Date(r.date).toLocaleString('fr-FR')} (app ${r.versionApp}) :\n${r.patrons} patrons · ${r.projets} projets · ${r.photos} photos.\n\nToutes les données actuelles de l’app seront REMPLACÉES. Continuer ?`)) return;
+    if (!confirm(`Sauvegarde du ${new Date(r.date).toLocaleString('fr-FR')} (app ${r.versionApp}) :\n${r.patrons} patrons · ${r.projets} projets · ${r.laines} laines · ${r.materiel} matériel · ${r.tutos} tutos · ${r.photos} photos.\n\nToutes les données actuelles de l’app seront REMPLACÉES. Continuer ?`)) return;
     await SAUVEGARDE.restaurer(a.donnees);
     photoCache.clear(); await chargerDonnees(); appliquerReglages();
     toast('Restauration terminée ✓'); aller('accueil');
   },
   'tout-effacer': async () => {
+    videoCache.clear();
     if (!confirm('Effacer TOUTES les données (patrons, projets, photos) ?')) return;
     if (!confirm('Vraiment ? Cette action est définitive. As-tu une sauvegarde ?')) return;
     for (const s of MAGASINS) await DB.vider(s);
@@ -1374,6 +1424,8 @@ const ACTIONS = {
     photoCache.clear(); await chargerDonnees(); appliquerReglages(); aller('accueil');
   }
 };
+
+Object.assign(ACTIONS, ACTIONS_STOCK, ACTIONS_TUTOS);
 
 /* Objectifs atteints dans l'étape en cours (hors « en même temps ») */
 function objectifsAtteints(c) {

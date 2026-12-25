@@ -263,3 +263,39 @@ body.main-gauche .t-boutons { flex-direction: row-reverse; }
 .t-nav { display: flex; gap: 8px; margin-top: 10px; }
 .t-nav button { flex: 1; min-height: 54px; border: none; border-radius: 14px; background: var(--carte2); font-weight: 600; }
 .t-nav button.faite { background: var(--sauge); }
+
+/* ---------- V2 : laine, matériel, courses, tutos ---------- */
+.resume-stock { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; background: linear-gradient(135deg, var(--rose), var(--sable)); }
+.resume-stock div { display: flex; flex-direction: column; }
+.gros-chiffre { font-size: 1.5rem; }
+.pastille { display: inline-block; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--carte); box-shadow: 0 0 0 1px var(--bord); object-fit: cover; vertical-align: middle; flex: none; }
+.pastille.grande { width: 54px; height: 54px; }
+.pastille-geante { display: block; }
+.laine-carte { cursor: pointer; }
+.laine-tete { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+.laine-chiffres { display: flex; justify-content: space-between; font-size: .95rem; }
+.laine-plusmoins { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.couleur { padding: 4px !important; height: 46px; }
+.ligne-photo { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.puce.ok-t { background: var(--sauge); }
+.puce.verif-t { background: var(--rose); }
+.idee-tete { display: flex; gap: 12px; align-items: center; margin-bottom: 6px; }
+.idee.faisable { border-left: 5px solid var(--ok); }
+.ligne-reserv { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; margin: 6px 0; background: var(--carte2); }
+.ligne-reserv span { flex: 1; }
+.ligne-reserv.on { outline: 2px solid var(--accent); }
+.ligne-reserv input { width: 84px; min-height: 46px; border-radius: 12px; border: 1px solid var(--bord); background: var(--carte); text-align: center; font-size: 1.1rem; }
+.ligne-projet[data-a] { cursor: pointer; }
+.tuto-carte { padding: 0; overflow: hidden; cursor: pointer; }
+.tuto-carte .couverture { font-size: 2.6rem; }
+.tuto-puce { background: var(--rose); }
+.video-yt, .video-perso, .lien-tuto { margin: 12px 0; }
+.yt-titre { margin-bottom: 6px; }
+.yt-apercu { position: relative; display: block; width: 100%; max-width: 640px; aspect-ratio: 16/9; border: none; border-radius: 14px; overflow: hidden; background: #000; padding: 0; margin-bottom: 6px; }
+.yt-apercu img { width: 100%; height: 100%; object-fit: cover; }
+.yt-play { position: absolute; inset: 0; margin: auto; width: 76px; height: 54px; border-radius: 14px; background: rgba(0, 0, 0, .65); color: #fff; font-size: 1.6rem; display: flex; align-items: center; justify-content: center; }
+.yt-cadre { width: 100%; max-width: 640px; aspect-ratio: 16/9; margin-bottom: 6px; }
+.yt-cadre iframe { width: 100%; height: 100%; border: 0; border-radius: 14px; }
+.video-perso video { width: 100%; max-width: 640px; border-radius: 14px; background: #000; display: block; margin-bottom: 6px; }
+.video-absente { padding: 10px; border-radius: 12px; background: var(--sable); margin-bottom: 6px; }
+.t-outils button.avec-tutos { background: var(--rose); }

@@ -1,10 +1,22 @@
 # 🧶 Tricot : mon application de tricot pour iPad
 
-**Version actuelle : 1.0.0** (format des données : 1)
+**Version actuelle : 2.0.0** (format des données : 2)
 
 ---
 
 ## Historique des versions
+
+### 2.0.0 (V2) : laine, matériel et tutos
+- **Stock de laine** : fiche complète (marque, nom, composition, épaisseur, aiguilles conseillées, métrage et poids, couleur avec pastille ou photo, bain, pelotes, emplacement, achat, prix). Le métrage total et le métrage disponible sont calculés. Boutons − / + pour ajuster vite le nombre de pelotes.
+- **Stock de matériel** : aiguilles droites, circulaires (avec longueur de câble), double pointe, pointes interchangeables, câbles, crochets et accessoires.
+- **Réservation de la laine** au démarrage d'un projet : les pelotes restent dans le stock mais ne sont plus « disponibles ». Elles se modifient en cours de route (menu ⋯ > Laine du projet).
+- **Fin de projet** : tu indiques les pelotes vraiment utilisées. Elles sont retirées du stock, le reste redevient disponible. Les infos de laine sont gardées pour le futur journal (V3).
+- **« Que puis-je faire ? »** : pour chaque patron et chaque taille, ✓ faisable / ≈ à vérifier / ✗ il manque. Le calcul se fait en mètres, avec une laine par fil du patron, la même épaisseur (ou une épaisseur proche, à vérifier) et les aiguilles nécessaires.
+- **Liste de courses** par patron et par taille, à copier ou à partager.
+- **Idées ailleurs** : recherches préremplies Ravelry, Pinterest et Google depuis la fiche d'une laine.
+- **Tutos (nouvel onglet)** : explication, méthode, liens YouTube (lecture dans l'app avec Internet) et tes propres vidéos filmées avec l'iPad. 10 tutos de base à compléter (montage, côtes 2/2, jeté, surjet…).
+- **Tutos reliés automatiquement** : grâce aux mots-clés, un tuto apparaît sur les points du patron et dans le mode tricot (bouton 🎬 Tutos). Tu peux aussi relier un tuto à une étape précise.
+- **Mise à jour sans perte** : passage automatique au format de données 2, avec une copie de secours. Les anciennes sauvegardes (V1) se restaurent toujours.
 
 ### 1.0.0 (V1) : première version
 - **Bibliothèque de patrons** : fiche complète (infos, tailles, matériel, échantillons, mesures, points, diagrammes, photos), favoris, recherche, filtres (type, niveau, fil, statut) et tri.
@@ -20,7 +32,6 @@
 - Patron de démonstration **fictif** : pull raglan, 5 tailles.
 
 ### Prochaines versions
-- **V2** : stock de laine et de matériel (aiguilles…), correspondance laine/patrons, liste de courses, déduction des pelotes.
 - **V3** : diagrammes interactifs, journal des ouvrages terminés, outils (glossaire, calculatrice de répartition, convertisseur).
 
 ---
@@ -32,7 +43,7 @@ L'app doit être mise en ligne pour que Safari puisse l'installer. On utilise **
 > 🔒 Seul le **code** de l'app est en ligne. Tes patrons, projets et photos restent **uniquement sur ton iPad**.
 
 ### Étape 1 : décompresser le zip
-Dans l'app **Fichiers**, touche le fichier `tricot-v1.0.0.zip`. Un dossier `tricot` apparaît avec tous les fichiers dedans.
+Dans l'app **Fichiers**, touche le fichier `tricot-v2.0.0.zip`. Un dossier `tricot` apparaît avec tous les fichiers dedans.
 
 ### Étape 2 : créer un compte GitHub
 1. Dans Safari, va sur **github.com** et touche **Sign up**.
@@ -80,6 +91,8 @@ Safari peut effacer les données d'un site peu utilisé ou si l'iPad manque de p
 - **Réglages > Préparer la sauvegarde > Enregistrer dans Fichiers** : choisis iCloud Drive ou OneDrive.
 - Le fichier contient tout (patrons, projets, notes, photos).
 - Pour récupérer tes données : **Réglages > Restaurer**, puis choisis le fichier. Attention, cela **remplace** les données actuelles.
+- ⚠️ **Les vidéos personnelles des tutos ne sont pas dans la sauvegarde** (une seule vidéo peut peser des centaines de Mo). Garde l'original dans Photos, ou utilise « Exporter la vidéo » dans le tuto. Après une restauration sur un autre iPad, le tuto indique les vidéos absentes : il suffit de les réimporter.
+- Astuce : tu peux aussi mettre tes vidéos sur YouTube en « non répertoriée » et coller le lien dans le tuto. Elles seront alors sauvegardées.
 
 ---
 
@@ -94,6 +107,16 @@ Le format est décrit dans `FORMAT-JSON.md`.
 
 ---
 
+## Tutos : comment ça marche
+1. Onglet **Tutos** > **Créer les tutos de base** (une seule fois), ou **+ Nouveau tuto**.
+2. Dans un tuto : **Modifier**, puis
+   - **Lien YouTube** : dans l'app YouTube, Partager > Copier le lien, puis colle-le. Si le lien contient un moment précis (`?t=45`), la vidéo démarre là.
+   - **Ma vidéo** : « Ajouter une vidéo » permet de filmer ou de choisir dans ta photothèque.
+3. **Mots-clés** : le tuto se relie tout seul aux patrons dont un point ou une instruction contient un de ces mots (sans tenir compte des accents ni des majuscules). Exemple : « surjet » relie « 1 surjet simple ».
+4. En mode tricot, le bouton **🎬 Tutos** (rose quand il y en a) affiche les tutos de l'étape. En bas de la fenêtre, tu peux relier un autre tuto à cette étape.
+
+---
+
 ## Contenu du dossier
 | Fichier | Rôle |
 |---|---|
@@ -104,6 +127,8 @@ Le format est décrit dans `FORMAT-JSON.md`.
 | `import.js` | Contrôle des patrons + prompt de transcription |
 | `db.js` | Stockage sur l'iPad + migrations du format |
 | `sauvegarde.js` | Sauvegarde et restauration |
+| `stock.js` | Laine, matériel, « Que puis-je faire ? », liste de courses |
+| `tutos.js` | Tutos, vidéos et liens avec les patrons |
 | `demo.js` / `demo-pull-raglan.json` | Patron de démonstration fictif |
 | `sw.js`, `manifest.webmanifest`, icônes | Installation et hors ligne |
 | `tests.html`, `tests.js` | Tests automatiques |
@@ -113,7 +138,12 @@ Le format est décrit dans `FORMAT-JSON.md`.
 
 ---
 
-## Limites connues (V1)
+## Limites connues (V2)
+- **Correspondance laine/patron** : une seule laine par fil du patron (pas de mélange de deux laines pour un même fil). Une épaisseur « proche » est signalée à vérifier : fais toujours un échantillon.
+- **Aiguilles** : l'app lit les tailles dans le texte « Aiguilles » du patron (par exemple « n°3,5 »). Si le patron dit « circulaire », il faut une circulaire ou des pointes interchangeables.
+- **Liens Ravelry** : ils ouvrent une recherche filtrée par épaisseur. Si Ravelry change ses adresses, le filtre peut ne plus s'appliquer.
+- **YouTube** : la lecture dans l'app demande Internet. Hors ligne, seules tes vidéos personnelles fonctionnent.
+
 - **Écran allumé** : fonctionne sur les iPadOS récents. Sinon, l'app l'indique (Réglages > Informations) : règle alors Réglages iPad > Luminosité et affichage > Verrouillage automatique sur « Jamais » pendant que tu tricotes.
 - **Conversions cm → rangs** : ce sont des estimations basées sur l'échantillon principal. Vérifie toujours au mètre ruban.
 - **Formulaire** : il gère les instructions simples, les objectifs, les répétitions, les séquences et les « en même temps ». Les sous-instructions et les blocs « selon la taille » se modifient avec **Modifier en JSON**.
@@ -122,22 +152,17 @@ Le format est décrit dans `FORMAT-JSON.md`.
 
 ---
 
-## À tester pour la V1
-1. **Installation** : l'icône 🧶 est sur l'écran d'accueil et l'app s'ouvre en plein écran. `tests.html` affiche tout en vert.
-2. **Hors ligne** : active le mode avion, puis ouvre l'app depuis l'icône. Elle doit fonctionner.
-3. **Démo** : Accueil > « Charger le patron démo ». Parcours les 5 onglets de la fiche.
-4. **Tailles** : onglet Pièces, touche « 44/46 ». Seuls ces chiffres s'affichent, surlignés. La manche affiche les bonnes augmentations pour cette taille.
-5. **Projet** : « Commencer ce projet », taille 44/46. Tape +1 rang 17 fois sur la bordure du dos : le bandeau « Objectif atteint » apparaît.
-6. **Étapes** : touche « Étape faite ». L'app passe à l'étape suivante. Glisse vers la gauche ou la droite pour changer d'étape.
-7. **Motif** : sur le Corps, le compteur « Rang du motif » va de 1 à 14 puis revient à 1. Il continue à l'étape Raglan.
-8. **Raglan** : la séquence (×8) puis « Puis tous les 2 rgs » se suivent. Le message « C'est au rang que tu vas tricoter ! » apparaît aux bons rangs.
-9. **En même temps** : Devant > Raglan et encolure. La colonne violette s'affiche à droite, avec le bandeau de rappel.
-10. **Sens inverse** : touche le nom de la pièce > Manche gauche. Le texte dit « côté gauche » là où la droite dit « côté droit ».
-11. **Points et diagramme** : les boutons 📖 et ▦ ouvrent le point et la photo du diagramme (zoom 200 %).
-12. **Notes, photo, mesure** : ajoute-en une de chaque sur une étape. Prends la photo avec l'appareil photo.
-13. **Reprise** : ferme complètement l'app, puis rouvre-la. « Reprendre » te ramène exactement à la même étape et aux mêmes compteurs.
-14. **Deux projets** : lance un 2ᵉ projet. Les deux s'affichent sur l'accueil, chacun avec ses barres par pièce.
-15. **Import** : copie le prompt, transcris un vrai patron avec Claude, puis importe-le. Regarde le rapport. Essaie aussi d'enlever une valeur d'une `{…|…}` : une erreur rouge doit apparaître.
-16. **Saisie manuelle** : crée un petit patron (un bonnet, taille unique) avec le formulaire.
-17. **Sauvegarde** : prépare une sauvegarde et enregistre-la dans iCloud ou OneDrive. Ensuite : Réglages > Effacer toutes les données, puis Restaurer. Tout doit revenir, photos comprises.
-18. **Apparence** : thème Sombre, boutons à gauche, texte très grand.
+## À tester pour la V2
+1. **Mise à jour** : fais d'abord une sauvegarde, puis installe la V2 (« Mettre à jour l'app »). Tes patrons et ton projet en cours sont toujours là. Réglages affiche la version 2.0.0, et `tests.html` affiche tout en vert.
+2. **Laine** : ajoute 2 ou 3 laines (dont une DK avec au moins 1 400 m, par exemple 12 pelotes de 125 m), avec pastille et photo. Vérifie le total en haut de l'écran Laine et les boutons − / +.
+3. **Matériel** : ajoute des aiguilles droites 3,5 et 4. Ouvre la liste de courses du patron démo : seule la circulaire 3,5 manque. Ajoute-la, puis vérifie qu'elle n'apparaît plus.
+4. **Que puis-je faire ?** : le patron démo affiche ✓ pour les tailles que ta laine couvre, ✗ pour les autres.
+5. **Liste de courses** : change de taille, puis teste Copier et Partager (vers Notes ou Messages).
+6. **Démarrer** : commence un projet, choisis la taille, puis réserve des pelotes. Dans l'écran Laine, elles sont comptées comme réservées. Le menu ⋯ > Laine du projet permet de les modifier.
+7. **Fin de projet** : menu ⋯ > Projet terminé. Saisis par exemple 9,5 pelotes utilisées : le stock baisse d'autant, et la réservation disparaît.
+8. **Idées** : depuis la fiche d'une laine, ouvre Ravelry, Pinterest et Google.
+9. **Tutos de base** : crée-les. Ouvre le patron démo > Points : les pastilles 🎬 apparaissent (par exemple « Surjet simple » sur les diminutions de raglan).
+10. **YouTube** : ajoute un lien YouTube à un tuto, lis-le dans l'app, puis teste « Ouvrir dans YouTube ».
+11. **Ma vidéo** : filme une courte vidéo dans un tuto, relis-la, ferme l'app, rouvre-la : elle est toujours là. Teste « Exporter la vidéo ».
+12. **Mode tricot** : sur Dos > Raglan, le bouton 🎬 Tutos est rose avec un nombre. Relie un autre tuto à l'étape, puis retire-le.
+13. **Sauvegarde / restauration** : le résumé compte les laines, le matériel et les tutos. Restaure ensuite une ancienne sauvegarde V1 : elle s'ouvre sans erreur (le stock est alors vide, c'est normal).

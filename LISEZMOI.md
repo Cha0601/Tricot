@@ -1,3 +1,13 @@
+# V3.3.1 : correction de compatibilité des aiguilles
+
+**Bug corrigé :** dans le Bonnet Bold, la mention « câble de 80 cm ou plus, ou bien aiguilles doubles pointes 8 mm » représente deux options. Une aiguille circulaire 8 mm avec un câble de 80 cm ou plus est maintenant acceptée, ainsi que des doubles pointes 8 mm. Une circulaire 8 mm avec un câble trop court ne suffit pas pour cette alternative.
+
+- La ligne « câble 50 cm » seule ne génère plus une fausse aiguille manquante.
+- Les autres règles de la V3.3 restent inchangées : aiguilles droites remplaçables par circulaires en aller-retour, pas l'inverse ; pointes interchangeables utilisables avec un câble.
+- Aucun changement de données ni de projets. Sauvegarder avant mise à jour, remplacer tous les fichiers du ZIP sur GitHub, vérifier la version 3.3.1, puis retester « Que puis-je faire ? ».
+
+---
+
 # Tricot V3.3.0 · Mon rang expliqué
 
 ## Améliorations
@@ -46,7 +56,7 @@
 
 # 🧶 Tricot : mon application de tricot pour iPad
 
-**Version actuelle : 3.3.0** (format des données : 2)
+**Version actuelle : 3.3.1** (format des données : 2)
 
 ---
 

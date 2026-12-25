@@ -128,6 +128,20 @@ function lancerTests() {
   test('V3.3 Bourbon : tour de mise en place séparé', () => {const c={p:{sourceCle:'bourbon'},pr:{tailleIndex:1},et:{id:'corps',motif:{rangs:8}},st:{rangs:0},pp:{motif:0}};vrai(GUIDE.contexte(c).miseEnPlace);c.st.rangs=1;egal(GUIDE.contexte(c).rg,1);});
   test('V3.3 Bourbon adulte S/M : 36 rangs et 10 motifs', () => {const c={p:{sourceCle:'bourbon'},pr:{tailleIndex:1},et:{id:'corps',motif:{rangs:8}},st:{rangs:33},pp:{motif:33}};const g=GUIDE.contexte(c);egal([g.total,g.fois,g.rg,g.cycle],[36,10,1,5]);});
 
+  test('V3.3.1 Bonnet Bold : câble 80 cm OU doubles pointes 8 mm', () => {
+    const p = {materiel:{aiguilles:[
+      'aiguilles circulaires 8 mm pour le jersey',
+      'aiguilles circulaires 7 mm pour les côtes',
+      'câble 50 cm',
+      'câble de 80 cm ou plus, ou bien aiguilles doubles pointes 8 mm pour la pointe du bonnet'
+    ]}};
+    const b=LAINE.aiguillesPatron(p);
+    egal(b.length,3);
+    const mat=[{type:'Pointes interchangeables',taille:8,quantite:1},{type:'Pointes interchangeables',taille:7,quantite:1},{type:'Câble',longueur:80,quantite:1},{type:'Câble',longueur:50,quantite:1}];
+    vrai(b.every(x=>!LAINE.aiguilleManquante(x,mat)));
+    vrai(LAINE.aiguilleManquante(b[2],[{type:'Pointes interchangeables',taille:8,quantite:1},{type:'Câble',longueur:50,quantite:1}]));
+    vrai(!LAINE.aiguilleManquante(b[2],[{type:'Aiguilles double pointe',taille:8,quantite:5}]));
+  });
   return res;
 }
 if (typeof module !== 'undefined') module.exports = { lancerTests };

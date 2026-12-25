@@ -301,8 +301,15 @@ const LAINE = (() => {
   function aiguillesPatron(p) {
     const res = [];
     ((p.materiel && p.materiel.aiguilles) || []).forEach(a => {
+      // Un câble seul n'est pas une aiguille à acheter : il ne définit pas de diamètre.
+      const alternative = /ou bien|ou alors|ou des aiguilles doubles pointes/i.test(a) && /double|doubles pointes/i.test(a) && /câble/i.test(a);
       const longueur = /(?:circulaire[^\n]*?\(|câble[^\n]*?)(\d+)\s*cm/i.exec(a);
-      taillesAiguilles(a).forEach(t => res.push({ taille: t, texte: a, circulaire: /circulaire/i.test(a), dp: /double|doubles pointes|dp\b/i.test(a), longueur: longueur ? Number(longueur[1]) : null }));
+      const tailles = taillesAiguilles(a);
+      if (alternative) {
+        tailles.forEach(t => res.push({taille:t,texte:a,circulaire:true,dp:false,alternativeDP:true,longueurMin:longueur?Number(longueur[1]):null}));
+      } else if (!/câble/i.test(a) || /aiguilles/i.test(a)) {
+        tailles.forEach(t => res.push({ taille: t, texte: a, circulaire: /circulaire/i.test(a), dp: /double|doubles pointes|dp\b/i.test(a), longueur: longueur ? Number(longueur[1]) : null }));
+      }
     });
     return res;
   }
@@ -318,6 +325,13 @@ const LAINE = (() => {
     const pointes = ms.some(m => m.type === 'Pointes interchangeables' && tailleOK(m));
     // Les pointes seules ne constituent pas une aiguille circulaire utilisable.
     const avecCable = pointes && cables.some(m => !besoin.longueur || n(m.longueur) === besoin.longueur);
+    if (besoin.alternativeDP) {
+      // Câble long pour magic loop OU aiguilles doubles pointes.
+      const min = besoin.longueurMin || 0;
+      const circLongue = ms.some(m => m.type === 'Aiguille circulaire' && tailleOK(m) && n(m.longueur) >= min);
+      const interchangeablesLongues = pointes && cables.some(m => n(m.longueur) >= min);
+      return !(dp || circLongue || interchangeablesLongues);
+    }
     if (besoin.circulaire) return !(circs || avecCable);
     if (besoin.dp) return !dp; // ne pas supposer le magic loop si non demandé
     // Aller-retour : droites OU circulaires (y compris pointes + câble).

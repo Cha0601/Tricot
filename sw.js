@@ -1,8 +1,8 @@
 /* Tricot – sw.js : fonctionnement hors ligne.
    IMPORTANT : changer VERSION à chaque nouvelle version de l'app. */
-const VERSION = '3.1.0';
+const VERSION = '3.2.0';
 const CACHE = 'tricot-' + VERSION;
-const FICHIERS = ['./', 'index.html', 'styles.css', 'db.js', 'modele.js', 'import.js', 'demo.js', 'sauvegarde.js', 'stock.js', 'tutos.js', 'v3.js', 'patrons-inclus.json', 'app.js',
+const FICHIERS = ['./', 'index.html', 'styles.css', 'db.js', 'modele.js', 'import.js', 'demo.js', 'sauvegarde.js', 'stock.js', 'tutos.js', 'v3.js', 'guide.js', 'stock32.js', 'patrons-inclus.json', 'app.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'bold-1.jpg', 'bold-2.jpg', 'bourbon-1.jpg', 'bourbon-2.jpg', 'bourbon-3.jpg', 'honore-1.jpg', 'honore-2.jpg', 'honore-3.jpg'];
 
 self.addEventListener('install', e => {

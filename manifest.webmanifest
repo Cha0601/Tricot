@@ -1,15 +1,1 @@
-{
-  "name": "Tricot",
-  "short_name": "Tricot",
-  "description": "Mes patrons, projets et compteurs de tricot",
-  "lang": "fr",
-  "start_url": "./index.html#/accueil",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#F6EFE7",
-  "theme_color": "#F6EFE7",
-  "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
-  ]
-}
+{"name":"Tricot Atelier","short_name":"Tricot","start_url":"./","scope":"./","display":"standalone","background_color":"#F8F4EF","theme_color":"#F8F4EF","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}

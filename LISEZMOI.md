@@ -1,6 +1,22 @@
+## V3.2 : Mon rang expliqué
+
+- Nouveau panneau dans le mode tricot des étapes à motif. Bourbon : lecture simplifiée du groupe de 12 mailles, progression sur 28/36/44 rangs selon la taille, répétition sur 9/10/11 groupes. **Vérifier les croisements avec la grille originale** avant de tricoter.
+- HONORÉE : repérage du rang dans le cycle de 14 et lien vers la photo, sans inventer la transcription des mailles. Les séquences de raglan colorées restent à vérifier.
+- Bouton « Pas à pas » et accès aux pages et tutos, sans changer les compteurs.
+- Ajout une seule fois de la laine Coopay Kaki et des câbles 50/80 cm et du kit d’aiguilles doubles pointes, sans remplacer le stock. Les pointes interchangeables dictées ne sont pas ajoutées car les tailles sont ambiguës.
+- Nouvelle icône et mêmes données (schéma 2). Visuel de l’icône généré avec Microsoft Copilot.
+
+### Installation V3.2
+1. Sauvegarde tes données depuis l’app iPad dans Fichiers.
+2. Remplace **tous** les fichiers sur GitHub, y compris guide.js, stock32.js, les images et icônes.
+3. Accepte la mise à jour et vérifie la version 3.2.0.
+4. Contrôle ton stock et le guidage Bourbon avant d’utiliser les instructions pour tricoter.
+
+---
+
 # 🧶 Tricot : mon application de tricot pour iPad
 
-**Version actuelle : 3.1.0** (format des données : 2)
+**Version actuelle : 3.2.0** (format des données : 2)
 
 ---
 

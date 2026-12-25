@@ -4,7 +4,7 @@
    Stockage local sur l'iPad (IndexedDB) + migrations du format.
    ========================================================= */
 
-const APP_VERSION = '3.1.0';      // version de l'application
+const APP_VERSION = '3.2.0';      // version de l'application
 const SCHEMA_DONNEES = 2;         // version du format des données
 const DB_NOM = 'tricot';
 const DB_VERSION_IDB = 2;         // structure technique de la base (magasins)

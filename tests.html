@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tricot – tests</title>
+<style>body{font-family:-apple-system,sans-serif;padding:20px;background:#F6EFE7;color:#3B2A20}li{margin:4px 0}.ok{color:#2f7a2f}.ko{color:#b5544a;font-weight:700}h1{font-size:1.5rem}</style>
+</head><body>
+<h1>Tests de l’app Tricot</h1><p id="bilan">…</p><ul id="liste"></ul>
+<script src="db.js"></script><script src="modele.js"></script><script src="import.js"></script><script src="demo.js"></script><script src="tests.js"></script>
+<script>
+const r = lancerTests(); const ok = r.filter(x => x.ok).length;
+document.getElementById('bilan').innerHTML = `<b class="${ok === r.length ? 'ok' : 'ko'}">${ok} / ${r.length} tests réussis</b> · version ${APP_VERSION}`;
+document.getElementById('liste').innerHTML = r.map(x => `<li class="${x.ok ? 'ok' : 'ko'}">${x.ok ? '✓' : '✗'} ${x.nom}${x.ok ? '' : ' — ' + x.msg}</li>`).join('');
+</script></body></html>

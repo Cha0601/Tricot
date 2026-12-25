@@ -1,0 +1,24 @@
+/* Tricot – sw.js : fonctionnement hors ligne.
+   IMPORTANT : changer VERSION à chaque nouvelle version de l'app. */
+const VERSION = '1.0.0';
+const CACHE = 'tricot-' + VERSION;
+const FICHIERS = ['./', 'index.html', 'styles.css', 'db.js', 'modele.js', 'import.js', 'demo.js', 'sauvegarde.js', 'app.js',
+  'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS.map(f => new Request(f, { cache: 'reload' })))));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('tricot-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+self.addEventListener('message', e => { if (e.data === 'activer') self.skipWaiting(); });
+
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  e.respondWith(
+    caches.match(req, { ignoreSearch: true }).then(r => r || fetch(req).catch(() => caches.match('index.html')))
+  );
+});

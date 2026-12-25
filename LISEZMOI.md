@@ -1,3 +1,22 @@
+# Tricot V3.3.0 · Mon rang expliqué
+
+## Améliorations
+- Compatibilité des aiguilles **non symétrique** : les circulaires de même diamètre peuvent remplacer des droites pour un tricot en aller-retour, mais pas l'inverse. Les pointes interchangeables exigent un câble disponible ; les longueurs explicitement demandées sont vérifiées.
+- **Bonnet Bourbon** : tour de mise en place séparé ; ensuite 28, 36 ou 44 tours de torsades selon la taille. Chaque tour explique les gestes du groupe de 12 mailles, répété 9, 10 ou 11 fois. Deux torsades sont expliquées aux rangs 4 et 8 de chaque cycle. Grille originale agrandie.
+- **Pull HONORÉE** : rang actuel sur 14, sens de lecture, explication des symboles, diagramme agrandi. Le placement exact des jetés et diminutions reste à vérifier sur la photo originale : ne pas tricoter le motif à partir de la seule transcription.
+- Mode « Geste par geste » avec cases temporaires. Le compteur +1 rang et les projets existants ne changent pas.
+- Images et icônes reconstituées depuis les fichiers disponibles ; l'icône de secours utilise une photo de laine et diffère du logo précédent.
+- Aucun changement de schéma de données (toujours 2) ni écrasement des données personnelles.
+
+## Installation
+1. **Sauvegarde** d'abord dans l'app iPad > Réglages > Préparer la sauvegarde > Enregistrer dans Fichiers.
+2. Remplace **tous les fichiers** du dépôt GitHub par ceux du dossier `tricot`, y compris les nouvelles images `bourbon-grille.jpg` et `honore-grille.jpg`.
+3. Accepte la mise à jour et vérifie la version **3.3.0**.
+4. Ouvre `tests.html` : tous les tests doivent être verts. Dans Bourbon S/M, teste mise en place, rangs 1 à 8, puis retour au rang 1 du cycle suivant.
+5. Vérifie tes patrons, projets, compteurs, laines et matériel, puis crée une nouvelle sauvegarde.
+
+---
+
 ## Correction V3.2.1 : stock Coopay et pointes
 
 - Lot Coopay Kaki : quatre fiches visuelles de 3 pelotes (12 au total), avec photo recadrée de la capture fournie. Les noms de nuances sont descriptifs et non des références officielles.
@@ -27,7 +46,7 @@
 
 # 🧶 Tricot : mon application de tricot pour iPad
 
-**Version actuelle : 3.2.1** (format des données : 2)
+**Version actuelle : 3.3.0** (format des données : 2)
 
 ---
 

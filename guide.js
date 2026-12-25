@@ -1,50 +1,80 @@
 'use strict';
-/* V3.2: instructions guidees. Ne jamais inventer une maille absente de la grille. */
+/* V3.3 : lecture des motifs depuis les diagrammes fournis par Charlotte.
+   Le guidage ne modifie jamais les compteurs. */
 const GUIDE = (() => {
- const bourbon = [
-  ['4 mailles endroit, 2 mailles envers, 4 mailles endroit, 2 mailles envers.'],
-  ['4 mailles endroit, 2 mailles envers, 4 mailles endroit, 2 mailles envers.'],
-  ['4 mailles endroit, 2 mailles envers, 4 mailles endroit, 2 mailles envers.'],
-  ['4 mailles endroit, 2 mailles envers, une torsade de 4 mailles vers la gauche (2 mailles en attente devant, 2 endroit, puis 2 endroit de l’aiguille auxiliaire), 2 mailles envers.'],
-  ['4 mailles endroit, 2 mailles envers, 4 mailles endroit, 2 mailles envers.'],
-  ['4 mailles endroit, 2 mailles envers, 4 mailles endroit, 2 mailles envers.'],
-  ['4 mailles endroit, 2 mailles envers, 4 mailles endroit, 2 mailles envers.'],
-  ['4 mailles endroit, 2 mailles envers, une torsade de 4 mailles vers la gauche (2 mailles en attente devant, 2 endroit, puis 2 endroit de l’aiguille auxiliaire), 2 mailles envers.']
- ];
- // Les textes de la grille Bourbon sont des aides de lecture a verifier sur la photo.
- function contexte(c) {
-  if (!c || !c.et || !c.et.motif) return null;
-  const n = Number(c.et.motif.rangs); if (!n) return null;
-  const r = MODELE.motifRang(c.pp.motif || 0,n);
-  const isB = c.p.sourceCle === 'bourbon' || /bourbon/i.test(c.p.titre);
-  const isH = c.p.sourceCle === 'honore' || /honor[eé]e/i.test(c.p.titre);
-  const total = isB && c.et.id === 'corps' ? (Number(MODELE.valeurPour([3,4,5],c.pr.tailleIndex))*8+4) : null;
-  const nombre = isB ? Number(MODELE.valeurPour([9,10,11],c.pr.tailleIndex)) : null;
-  return {n,r,isB,isH,total,nombre,fait:c.st.rangs};
- }
- function panneau(c) {
-  const g=contexte(c); if(!g) return '';
-  const d=(c.p.diagrammes||[]).find(x=>x.id===c.et.diagramme);
-  const page=d&&d.photo ? `<button class="btn petit" data-a="voir-photo" data-id="${esc(d.photo)}">▦ Grille originale</button>` : boutonsPages(c.p,c.et);
-  let contenu='';
-  if(g.isB && c.et.id==='corps') {
-    const i=Math.min(g.fait,Math.max(0,g.total-1));
-    const rg=(i%8)+1, repetition=Math.floor(i/8)+1;
-    const fini=g.fait>=g.total;
-    contenu=`<p class="doux">${fini?'Motif prévu terminé':`Rang ${i+1} sur ${g.total} · passage ${repetition} · rang ${rg}/8 de la grille`}</p>
-      <div class="guide-texte">${fini?'Passe à l’étape suivante après vérification.':`<b>Sur les 12 mailles du motif :</b><ol>${bourbon[rg-1].map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p>Répéter la grille <b>${g.nombre} fois</b> sur tout le tour, soit ${g.nombre*12} mailles.</p>`}</div>
-      <p class="doux petit">Lecture simplifiée proposée : contrôle la grille originale, notamment les croisements des rangs 4 et 8, avant de tricoter.</p>`;
-  } else {
-    contenu=`<p><b>Rang ${g.r} sur ${g.n} du motif.</b></p><p>Lis la ligne ${g.r} du diagramme original. ${g.isH?'Pour ce point ajouré tricoté en aller-retour : rang impair de droite à gauche, rang pair de gauche à droite.':'Respecte le sens de lecture indiqué sur le patron.'}</p>
-    <p class="doux">Le détail maille par maille de cette grille n’est pas suffisamment vérifié pour être affiché comme une instruction fiable.</p>`;
+  const BOURBON_SIMPLE = [
+    ['Tricote 4 mailles à l’endroit.', 'Tricote 2 mailles à l’envers.', 'Tricote 4 mailles à l’endroit.', 'Tricote 2 mailles à l’envers.'],
+    ['Tricote 4 mailles à l’endroit.', 'Tricote 2 mailles à l’envers.', 'Tricote 4 mailles à l’endroit.', 'Tricote 2 mailles à l’envers.'],
+    ['Tricote 4 mailles à l’endroit.', 'Tricote 2 mailles à l’envers.', 'Tricote 4 mailles à l’endroit.', 'Tricote 2 mailles à l’envers.'],
+    ['Fais une torsade sur 4 mailles : place 2 mailles sur l’aiguille auxiliaire devant le travail, tricote les 2 suivantes à l’endroit, puis les 2 en attente à l’endroit.', 'Tricote 2 mailles à l’envers.', 'Fais une deuxième torsade sur 4 mailles, de la même façon.', 'Tricote 2 mailles à l’envers.'],
+    ['Tricote 4 mailles à l’endroit.', 'Tricote 2 mailles à l’envers.', 'Tricote 4 mailles à l’endroit.', 'Tricote 2 mailles à l’envers.'],
+    ['Tricote 4 mailles à l’endroit.', 'Tricote 2 mailles à l’envers.', 'Tricote 4 mailles à l’endroit.', 'Tricote 2 mailles à l’envers.'],
+    ['Tricote 4 mailles à l’endroit.', 'Tricote 2 mailles à l’envers.', 'Tricote 4 mailles à l’endroit.', 'Tricote 2 mailles à l’envers.'],
+    ['Fais une torsade sur 4 mailles : place 2 mailles sur l’aiguille auxiliaire devant le travail, tricote les 2 suivantes à l’endroit, puis les 2 en attente à l’endroit.', 'Tricote 2 mailles à l’envers.', 'Fais une deuxième torsade sur 4 mailles, de la même façon.', 'Tricote 2 mailles à l’envers.']
+  ];
+  function contexte(c) {
+    if (!c || !c.et || !c.et.motif || !c.pr) return null;
+    const n = Number(c.et.motif.rangs);
+    if (!Number.isInteger(n) || n < 1) return null;
+    const b = c.p.sourceCle === 'bourbon' || /bourbon/i.test(c.p.titre || '');
+    const h = c.p.sourceCle === 'honore' || /honor[eé]e/i.test(c.p.titre || '');
+    const idx = c.pr.tailleIndex;
+    const fait = Math.max(0, Number(c.st.rangs) || 0);
+    if (b && c.et.id === 'corps') {
+      const cycles = Number(MODELE.valeurPour([3,4,5],idx));
+      const fois = Number(MODELE.valeurPour([9,10,11],idx));
+      const total = cycles * 8 + 4;
+      const miseEnPlace = fait === 0;
+      const num = Math.min(Math.max(1,fait),total);
+      return { b,h,n,fait,miseEnPlace,num,rg:(num-1)%8+1,cycle:Math.floor((num-1)/8)+1,cycles,fois,total,termine:fait>total };
+    }
+    return {b,h,n,fait,rg:MODELE.motifRang(c.pp.motif || 0,n),total:null};
   }
-  return `<section class="carte guide-carte"><div class="guide-head"><span class="badge">Mon rang expliqué</span><b>${g.r}/${g.n}</b></div>${contenu}<div class="ligne-boutons">${page}<button class="btn petit" data-a="guide-pas">✨ Pas à pas</button><button class="btn petit" data-a="besoin-aide">💡 Aide</button></div></section>`;
- }
- function pas(c){const g=contexte(c);if(!g)return;
-  if(g.isB&&c.et.id==='corps'){
-   const rg=(Math.min(g.fait,g.total-1)%8)+1;
-   feuille('Guide du rang '+rg,`<p>Lis chaque geste dans l’ordre. Le groupe de 12 mailles est répété ${g.nombre} fois sur le tour.</p><ol class="guide-texte">${bourbon[rg-1].map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="doux">Reviens au tricot et touche « +1 rang » seulement quand tout le tour est terminé.</p>`);
-  }else feuille('Lire la grille',`<p>Rang ${g.r} sur ${g.n}. Consulte le diagramme original : les symboles ne sont pas encore transcrits maille par maille avec certitude.</p>${boutonsPages(c.p,c.et)}`);
- }
- return {contexte,panneau,pas};
+  const ol = items => `<ol class="guide-etapes">${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+  function actions(c,g) {
+    if (g.b && c.et.id === 'corps') {
+      if (g.miseEnPlace) return ['Avec les aiguilles circulaires de 4 mm, tricote 4 mailles endroit, puis 2 mailles envers.', 'Répète ce groupe sur tout le tour. Pour ta taille, il y a '+(g.fois*2)+' groupes de 6 mailles.', 'Quand ce tour est fini, appuie sur « +1 rang ». Le prochain sera le rang 1 du diagramme.'];
+      if (g.termine) return ['Tu as terminé les '+g.total+' rangs du motif. Passe aux diminutions après avoir vérifié ton ouvrage.'];
+      return [...BOURBON_SIMPLE[g.rg-1], 'Répète ce groupe de 12 mailles '+g.fois+' fois sur tout le tour.', 'Quand le tour est terminé, appuie sur « +1 rang ».'];
+    }
+    if (g.h) {
+      const impair=g.rg%2===1;
+      return [
+        `Tu travailles le rang ${g.rg} du panneau ajouré de 34 mailles, ${impair?'sur l’endroit':'sur l’envers'} du travail.`,
+        impair?'Lis le diagramme de droite à gauche.':'Lis le diagramme de gauche à droite.',
+        impair?'Les cases vides sont des mailles endroit. Les cercles indiquent des jetés ; les symboles de diminution sont détaillés dans la légende.':'Sur l’envers, les cases vides correspondent à des mailles envers. Vérifie le diagramme avant de commencer.',
+        'Ne fais un jeté que s’il est indiqué et compensé par une diminution, comme le précise le patron.',
+        'Les positions exactes des jetés et diminutions ne sont pas entièrement transcrites : consulte la photo agrandie pour ce rang.'
+      ];
+    }
+    return [`Lis le rang ${g.rg} du diagramme original.`, 'Suis la légende et vérifie le sens de lecture.'];
+  }
+  function grille(c,g) {
+    const img=g.b?'bourbon-grille.jpg':g.h?'honore-grille.jpg':null;
+    if (!img) return '';
+    const num=g.miseEnPlace?'mise en place':g.rg;
+    return `<details class="guide-grille"><summary>▦ Voir la grille originale agrandie · ${esc(num)}</summary>
+      <div class="guide-zoom"><img src="${img}" alt="Diagramme original du patron" loading="lazy"></div>
+      <p class="doux petit">Repère le rang ${esc(num)} dans la grille. Tu peux aussi ouvrir la page complète du patron.</p></details>`;
+  }
+  function panneau(c) {
+    const g=contexte(c); if(!g || (!g.b && !g.h)) return '';
+    const actionsDuRang=actions(c,g);
+    const titre=g.b ? (g.miseEnPlace?'Tour de mise en place':g.termine?'Motif terminé':`Tour ${g.num} sur ${g.total}`) : `Rang ${g.rg} sur 14 du motif`;
+    const sous=g.b?(g.miseEnPlace?'Avant les torsades':g.termine?'Prête pour les diminutions':`Cycle ${g.cycle}/${g.cycles}${g.cycle>g.cycles?' · derniers rangs 1 à 4':''} · grille ${g.rg}/8 · ${g.fois} motifs de 12 mailles`):'Panneau ajouré de 34 mailles · aller-retour';
+    return `<section class="carte guide-carte"><div class="guide-head"><span class="badge">Mon rang expliqué</span><b>${esc(titre)}</b></div>
+      <p class="doux">${esc(sous)}</p>${ol(actionsDuRang)}
+      ${g.h?'<div class="bandeau guide-avertissement">⚠️ Pour HONORÉE, le placement exact des jetés et diminutions doit encore être vérifié sur la grille. Ce guide ne remplace pas le diagramme.</div>':''}
+      ${grille(c,g)}
+      <div class="ligne-boutons"><button class="btn petit" data-a="guide-pas">✨ Geste par geste</button><button class="btn petit" data-a="besoin-aide">💡 Besoin d’aide ?</button></div>
+      <p class="doux petit">Le gros bouton « +1 rang » reste ton seul compteur. Reviens avec « −1 » si nécessaire.</p></section>`;
+  }
+  function pas(c) {
+    const g=contexte(c);if(!g)return;
+    feuille('Geste par geste', `<p class="doux">${g.b?'Bonnet Bourbon':'Pull HONORÉE'} · ${g.miseEnPlace?'mise en place':'rang '+g.rg}</p>
+      <p>Coche les gestes à mesure que tu les fais. Ces coches sont temporaires et ne changent pas ton compteur.</p>
+      <div class="guide-checks">${actions(c,g).map((x,i)=>`<label><input type="checkbox"><span><b>${i+1}.</b> ${esc(x)}</span></label>`).join('')}</div>
+      ${grille(c,g)}<p class="doux">Ferme cette fenêtre, puis touche « +1 rang » lorsque tout le rang est terminé.</p>`);
+  }
+  return {contexte,panneau,pas,BOURBON_SIMPLE};
 })();

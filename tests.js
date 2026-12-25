@@ -119,6 +119,15 @@ function lancerTests() {
     egal([d.laines, d.materiel, d.tutos, d.projets[0].laines, d.patrons.length, d.schemaDonnees], [[], [], [], [], 1, 2]);
   });
 
+  // V3.3 : aiguilles et guide
+  test('V3.3 Une circulaire remplace des droites', () => vrai(!LAINE.aiguilleManquante({taille:8,circulaire:false,dp:false}, [{type:'Aiguille circulaire',taille:8}])));
+  test('V3.3 Des droites ne remplacent pas une circulaire', () => vrai(LAINE.aiguilleManquante({taille:8,circulaire:true,dp:false}, [{type:'Aiguilles droites',taille:8}])));
+  test('V3.3 Les pointes seules ne suffisent pas', () => vrai(LAINE.aiguilleManquante({taille:8,circulaire:true,dp:false}, [{type:'Pointes interchangeables',taille:8}])));
+  test('V3.3 Pointes avec câble utilisables à plat', () => vrai(!LAINE.aiguilleManquante({taille:8,circulaire:false,dp:false}, [{type:'Pointes interchangeables',taille:8},{type:'Câble',longueur:80}])));
+  test('V3.3 Longueur de câble explicitement demandée', () => vrai(LAINE.aiguilleManquante({taille:3.5,circulaire:true,dp:false,longueur:40}, [{type:'Pointes interchangeables',taille:3.5},{type:'Câble',longueur:80}])));
+  test('V3.3 Bourbon : tour de mise en place séparé', () => {const c={p:{sourceCle:'bourbon'},pr:{tailleIndex:1},et:{id:'corps',motif:{rangs:8}},st:{rangs:0},pp:{motif:0}};vrai(GUIDE.contexte(c).miseEnPlace);c.st.rangs=1;egal(GUIDE.contexte(c).rg,1);});
+  test('V3.3 Bourbon adulte S/M : 36 rangs et 10 motifs', () => {const c={p:{sourceCle:'bourbon'},pr:{tailleIndex:1},et:{id:'corps',motif:{rangs:8}},st:{rangs:33},pp:{motif:33}};const g=GUIDE.contexte(c);egal([g.total,g.fois,g.rg,g.cycle],[36,10,1,5]);});
+
   return res;
 }
 if (typeof module !== 'undefined') module.exports = { lancerTests };

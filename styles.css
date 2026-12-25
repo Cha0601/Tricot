@@ -395,3 +395,20 @@ h3 { letter-spacing:-.018em; }
 
 /* V3.2 guide */
 .guide-carte{background:linear-gradient(145deg,var(--carte),var(--carte2));border:1px solid var(--accent);padding:20px;margin:14px 0}.guide-head{display:flex;justify-content:space-between;align-items:center}.guide-head b{font-size:1.4rem;color:var(--accent)}.guide-texte{line-height:1.65}.guide-texte ol{padding-left:1.4em}.guide-texte li{margin:10px 0}.guide-carte .btn{min-height:48px}
+
+/* V3.3 : mon rang expliqué */
+.guide-carte{border:1px solid var(--accent);background:linear-gradient(150deg,var(--carte),var(--carte2));padding:18px;margin:12px 0 20px}
+.guide-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.guide-head b{font-size:1.25rem;color:var(--accent-fonce)}
+.guide-etapes{list-style:none;counter-reset:geste;padding:0;margin:14px 0}
+.guide-etapes li{counter-increment:geste;display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bord);font-size:1.02rem;line-height:1.45}
+.guide-etapes li:before{content:counter(geste);display:flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--rose);font-weight:800;font-size:.85rem;color:var(--texte)}
+.guide-grille{background:var(--carte);border-radius:16px;border:1px solid var(--bord);padding:12px;margin:12px 0}
+.guide-grille summary{font-weight:700;color:var(--accent-fonce);min-height:46px}
+.guide-zoom{overflow:auto;background:#fff;border-radius:12px;padding:10px}
+.guide-zoom img{display:block;max-width:none;width:max(100%,560px);height:auto}
+.guide-checks label{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--bord)}
+.guide-checks input{width:26px;height:26px;accent-color:var(--accent);flex:none}
+.guide-checks input:checked+span{text-decoration:line-through;opacity:.6}
+.guide-avertissement{background:var(--sable);font-size:.86rem;line-height:1.45}
+@media(max-width:600px){.guide-head b{font-size:1.05rem}.guide-carte{padding:14px}}

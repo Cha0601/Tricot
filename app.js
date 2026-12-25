@@ -918,6 +918,7 @@ function vTricot() {
     <div class="t-contenu" id="t-contenu">
       ${atteint ? `<div class="bandeau objectif-ok">🎯 Objectif atteint (${atteint.approx ? '≈ ' : ''}${atteint.rangs} rangs)${atteint.approx ? ' : vérifie au mètre ruban' : ''}. <button class="btn petit" data-a="etape-faite">Étape faite ✓</button></div>` : ''}
       <h2 class="t-titre">${st.faite ? '✅ ' : ''}${esc(et.titre || 'Étape ' + (ei + 1))}</h2>
+      ${GUIDE.panneau(c)}
       <div class="t-colonnes ${emts.length ? 'deux' : ''}"><div class="t-col">${rp}</div>${emts.length ? `<div class="t-col emt-col"><div class="bloc-titre">⚡ En même temps</div>${re}</div>` : ''}</div>
       ${journal}
     </div>

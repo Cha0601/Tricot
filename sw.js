@@ -1,9 +1,9 @@
 /* Tricot – sw.js : fonctionnement hors ligne.
    IMPORTANT : changer VERSION à chaque nouvelle version de l'app. */
-const VERSION = '3.2.1';
+const VERSION = '3.3.0';
 const CACHE = 'tricot-' + VERSION;
 const FICHIERS = ['./', 'index.html', 'styles.css', 'db.js', 'modele.js', 'import.js', 'demo.js', 'sauvegarde.js', 'stock.js', 'tutos.js', 'v3.js', 'guide.js', 'stock32.js', 'stock33.js', 'coopay-1.jpg', 'coopay-2.jpg', 'coopay-3.jpg', 'coopay-4.jpg', 'patrons-inclus.json', 'app.js',
-  'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'bold-1.jpg', 'bold-2.jpg', 'bourbon-1.jpg', 'bourbon-2.jpg', 'bourbon-3.jpg', 'honore-1.jpg', 'honore-2.jpg', 'honore-3.jpg'];
+  'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'bold-1.jpg', 'bold-2.jpg', 'bourbon-1.jpg', 'bourbon-2.jpg', 'bourbon-3.jpg', 'honore-1.jpg', 'honore-2.jpg', 'honore-3.jpg', 'bourbon-grille.jpg', 'honore-grille.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS.map(f => new Request(f, { cache: 'reload' })))));

@@ -301,20 +301,28 @@ const LAINE = (() => {
   function aiguillesPatron(p) {
     const res = [];
     ((p.materiel && p.materiel.aiguilles) || []).forEach(a => {
-      taillesAiguilles(a).forEach(t => res.push({ taille: t, texte: a, circulaire: /circulaire/i.test(a), dp: /double|doubles pointes|dp\b/i.test(a) }));
+      const longueur = /(?:circulaire[^\n]*?\(|câble[^\n]*?)(\d+)\s*cm/i.exec(a);
+      taillesAiguilles(a).forEach(t => res.push({ taille: t, texte: a, circulaire: /circulaire/i.test(a), dp: /double|doubles pointes|dp\b/i.test(a), longueur: longueur ? Number(longueur[1]) : null }));
     });
     return res;
   }
-
   const TYPES_OUTILS_TRICOT = ['Aiguilles droites', 'Aiguille circulaire', 'Aiguilles double pointe', 'Pointes interchangeables'];
 
   function aiguilleManquante(besoin, materiel) {
-    /* circulaire demandée -> circulaire ou pointes interchangeables ; double pointe -> double pointe ; sinon tout type d'aiguille */
-    const types = besoin.circulaire ? ['Aiguille circulaire', 'Pointes interchangeables'] : besoin.dp ? ['Aiguilles double pointe'] : TYPES_OUTILS_TRICOT;
-    const ok = (materiel || []).some(m => types.includes(m.type) && Math.abs((n(m.taille) || 0) - besoin.taille) < 0.01 && (n(m.quantite) == null || n(m.quantite) > 0));
-    return !ok;
+    const ms = (materiel || []).filter(m => (n(m.quantite) == null || n(m.quantite) > 0));
+    const tailleOK = m => Math.abs((n(m.taille) || 0) - besoin.taille) < 0.01;
+    const droites = ms.some(m => m.type === 'Aiguilles droites' && tailleOK(m));
+    const dp = ms.some(m => m.type === 'Aiguilles double pointe' && tailleOK(m));
+    const cables = ms.filter(m => m.type === 'Câble' && n(m.longueur) > 0);
+    const circs = ms.some(m => m.type === 'Aiguille circulaire' && tailleOK(m) && (!besoin.longueur || !n(m.longueur) || n(m.longueur) === besoin.longueur));
+    const pointes = ms.some(m => m.type === 'Pointes interchangeables' && tailleOK(m));
+    // Les pointes seules ne constituent pas une aiguille circulaire utilisable.
+    const avecCable = pointes && cables.some(m => !besoin.longueur || n(m.longueur) === besoin.longueur);
+    if (besoin.circulaire) return !(circs || avecCable);
+    if (besoin.dp) return !dp; // ne pas supposer le magic loop si non demandé
+    // Aller-retour : droites OU circulaires (y compris pointes + câble).
+    return !(droites || circs || avecCable || dp);
   }
-
   /* Pour un fil du patron : la meilleure laine du stock */
   function meilleureLaine(fil, idx, laines, projets, exclure) {
     const b = besoinFil(fil, idx);
